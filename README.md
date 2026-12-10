@@ -1,1 +1,43 @@
-Dexocratia Official Repository
+# 🏁 Dexocratia 🏁
+
+**This is the official GitHub repository of the Dexocratic Union** 🇩🇽 It holds the source for the official Dexocratia website 💻
+
+- 🌐 **Live site:** [dexocratia.github.io](https://dexocratia.github.io/)
+- 🚀 **Hosting:** GitHub Pages
+
+## 🏁 About the Dexocratic Union
+
+The Dexocratic Union is a micronation formed by a union of two states 🤝
+
+- 🔴 **Feasanta** (red state)
+- 🔵 **Phexantas** (blue state)
+
+## 🗳️ Ideology
+
+Our ideology is **Dexocracy** 🌍: a democracy that is free 🕊️, direct 📣, fair ⚖️, negative secular 🔎, and pro-earth 🌱.
+
+## 👑 Government
+
+The official ruler is the **Premier** 🎖️. The Premier is elected 🗳️, and serves until impeached 🔨.
+
+## 🌐 Website
+
+The website includes:
+
+- 📖 An introduction to the Dexocratic Union, Feasanta and Phexantas, and Dexocracy
+- 📜 A **Constitution** section, coming soon ⏳
+- 📬 A **Contact** section with an email address and a Discord invite
+- ©️ A footer with the official copyright line
+
+## 🛠️ Repository
+
+This repository holds the website's source files 📂 Changes to the live site are made here and published through GitHub Pages 🔄
+
+## 📞 Contact
+
+- 📧 Email: [dexocratia@gmail.com](mailto:dexocratia@gmail.com)
+- 💬 Discord: [discord.gg/YuyruNTsQp](https://discord.gg/YuyruNTsQp)
+
+---
+
+🏁 &copy; Federal Government Of The Dexocratic Union 🏁

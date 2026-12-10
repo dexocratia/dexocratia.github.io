@@ -1,6 +1,6 @@
 # 🏁 Dexocratia 🏁
 
-**This is the official GitHub repository of the Dexocratic Union** 🇩🇽 It holds the source for the official Dexocratia website 💻
+**This is the official GitHub repository of the Dexocratic Union** 🟥🟦🏁 It holds the source for the official Dexocratia website 💻
 
 - 🌐 **Live site:** [dexocratia.github.io](https://dexocratia.github.io/)
 - 🚀 **Hosting:** GitHub Pages

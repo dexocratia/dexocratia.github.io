@@ -39,10 +39,7 @@
   .btn-row { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
   .email { font-size:16px; color:var(--muted); user-select:all; }
   .copy { font-size:14px; color:var(--subtle); padding:24px max(24px, env(safe-area-inset-left, 0px)) 32px max(24px, env(safe-area-inset-right, 0px)); text-align:center; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg:#141413; --fg:#f5f3ee; --muted:#d6d3cb; --subtle:#aaa69c; --panel:#23221f; color-scheme:dark; }
-  }
-  @media (prefers-reduced-motion: no-preference) { }
+  :root { color-scheme: light; }
 </style>
 </head>
 <body>

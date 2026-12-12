@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Constitution Viewer · Dexocratia</title>
 <meta name="description" content="Read the Constitution of the Dexocratic Union page by page in the Dexocratia viewer.">
 <style>
@@ -100,7 +100,7 @@
 <header class="bar">
   <a class="back" href="constitution.html">← Reader</a>
   <div class="title">The Constitution of the Dexocratic Union</div>
-  <a class="pdf" href="assets/constitution.pdf" target="_blank" rel="noopener">Download PDF ↗</a>
+  <a class="pdf" href="constitution.pdf" target="_blank" rel="noopener">Download PDF ↗</a>
 </header>
 
 <nav class="toolbar" aria-label="Page controls">
@@ -122,7 +122,7 @@
 <main class="stage" id="stage" tabindex="-1">
   <div class="loading" id="loading">Loading the constitution…</div>
   <div class="error" id="error" hidden>
-    The pages could not be loaded. <a href="assets/constitution.pdf" target="_blank" rel="noopener">Open the PDF instead</a>.
+    The pages could not be loaded. <a href="constitution.pdf" target="_blank" rel="noopener">Open the PDF instead</a>.
   </div>
   <div class="page-wrap" id="pages"></div>
 </main>
@@ -134,7 +134,7 @@
 (function () {
   "use strict";
   var TOTAL = 27;               // number of rendered pages in assets/pages/
-  var PAGE_PREFIX = "assets/pages/page-";
+  var PAGE_PREFIX = "pages/page-";
   var PAGE_SUFFIX = ".jpg";
 
   var stage = document.getElementById("stage");

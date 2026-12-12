@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Constitution of the Dexocratic Union</title>
-<meta name="claude:search" content="Reader for the Constitution of the Dexocratic Union: article-by-article text with search, and a page-by-page view of the official PDF. Flag-inspired, light theme.">
+<meta name="claude:search" content="The Constitution of the Dexocratic Union, read article by article, with search. Flag-inspired, light theme.">
 <meta name="description" content="Read the Constitution of the Dexocratic Union, article by article.">
 <style>
   :root {
@@ -71,7 +71,6 @@
   .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: #f4f4f2; }
   .toc-list li a[aria-current="true"] { box-shadow: inset 3px 0 0 var(--red); }
 
-  .pdf-link { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--blue); }
 
   .doc-section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px clamp(16px, 4vw, 32px); margin-bottom: 18px; }
   .doc-section h2 { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--blue); margin: 0 0 10px; text-wrap: balance; }
@@ -90,21 +89,6 @@
   .fallback[hidden] { display: none; }
   .copy { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 8px; }
   .flag.bottom { margin-top: 10px; }
-  body.pdf-mode .layout { grid-template-columns: 1fr; max-width: 880px; }
-  body.pdf-mode aside.toc { display: none; }
-  .pdf-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
-  .pdf-nav .tool { font: inherit; font-size: 14px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-  .pdf-nav .tool:hover:not(:disabled) { background: var(--ink); color: var(--panel); }
-  .pdf-nav .tool:disabled { opacity: .35; cursor: default; }
-  .pdf-nav .pageno { width: 4.5em; font: inherit; font-size: 14px; text-align: center; padding: 5px 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--panel); }
-  .pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 22px; background: #f3f2ee; border-radius: 16px; padding: 18px 12px; }
-  .pdf-pages img { width: min(100%, 860px); height: auto; display: block; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); scroll-margin-top: 12px; }
-  .view-switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 0 0 18px; }
-  .view-switch button { font: inherit; font-size: 14px; border: 0; background: var(--panel); color: var(--ink); padding: 8px 18px; cursor: pointer; }
-  .view-switch button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
-  .view-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    .pdf-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
-  .pdf-note a { color: var(--blue); }
   [hidden] { display: none !important; }
 
 </style>
@@ -125,29 +109,13 @@
   <aside class="toc" aria-label="Constitution contents">
     <input id="search" class="search" type="search" placeholder="Search articles" aria-label="Search articles">
     <ol class="toc-list" id="toc"></ol>
-    <a class="pdf-link" href="constitution.pdf" target="_blank" rel="noopener">Open the PDF version ↗</a>
   </aside>
 
   <article class="doc" id="doc" aria-live="polite">
     <p class="fallback" id="fallback" hidden>
-      Could not load the reader text. <a href="constitution.pdf" target="_blank" rel="noopener">Open the PDF instead</a>.
+      The text could not be loaded. Please refresh the page.
     </p>
-    <div class="view-switch" role="group" aria-label="Choose how to read">
-      <button type="button" id="btn-reader" aria-pressed="true">Reader</button>
-      <button type="button" id="btn-pdf" aria-pressed="false">PDF</button>
-    </div>
-    <div id="reader-pane">
-      <div id="content"></div>
-    </div>
-    <div id="pdf-pane" hidden>
-      <div class="pdf-nav">
-        <button type="button" class="tool" id="pg-prev">‹ Prev</button>
-        <span class="counter">Page <input class="pageno" id="pg-input" type="number" min="1" max="27" inputmode="numeric" aria-label="Go to page"> of 27</span>
-        <button type="button" class="tool" id="pg-next">Next ›</button>
-      </div>
-      <div class="pdf-pages" id="pdf-pages"></div>
-      <p class="pdf-note">Full PDF: <a href="constitution.pdf" target="_blank" rel="noopener">download or print it</a>.</p>
-    </div>
+    <div id="content"></div>
   </article>
 </main>
 
@@ -270,63 +238,7 @@
 
   search.addEventListener("input", function () { if (DATA) renderAll(search.value); });
 
-  var btnReader = document.getElementById("btn-reader");
-  var btnPdf = document.getElementById("btn-pdf");
-  var readerPane = document.getElementById("reader-pane");
-  var pdfPane = document.getElementById("pdf-pane");
-  var pagesBox = document.getElementById("pdf-pages");
-  var pgInput = document.getElementById("pg-input");
-  var pgPrev = document.getElementById("pg-prev");
-  var pgNext = document.getElementById("pg-next");
-  var PDF_TOTAL = 27, pagesBuilt = false, pgCurrent = 1;
 
-  function showView(view) {
-    var pdf = view === "pdf";
-    document.body.classList.toggle("pdf-mode", pdf);
-    readerPane.hidden = pdf;
-    pdfPane.hidden = !pdf;
-    btnReader.setAttribute("aria-pressed", String(!pdf));
-    btnPdf.setAttribute("aria-pressed", String(pdf));
-    if (pdf) buildPages();
-    try { localStorage.setItem("constitution-view", view); } catch (e) {}
-  }
-
-  function buildPages() {
-    if (pagesBuilt) return;
-    pagesBuilt = true;
-    for (var n = 1; n <= PDF_TOTAL; n++) {
-      var img = document.createElement("img");
-      img.id = "pdf-page-" + n;
-      img.alt = "Page " + n + " of the Constitution of the Dexocratic Union";
-      img.loading = n <= 2 ? "eager" : "lazy";
-      img.decoding = "async";
-      img.width = 1500; img.height = 2123;
-      img.src = "pages/page-" + n + ".jpg";
-      pagesBox.appendChild(img);
-    }
-  }
-  function goPage(n) {
-    n = Math.max(1, Math.min(PDF_TOTAL, n | 0));
-    pgCurrent = n;
-    pgInput.value = String(n);
-    pgPrev.disabled = n <= 1;
-    pgNext.disabled = n >= PDF_TOTAL;
-    var target = document.getElementById("pdf-page-" + n);
-    if (target) target.scrollIntoView({ block: "start" });
-  }
-  pgPrev.addEventListener("click", function () { goPage(pgCurrent - 1); });
-  pgNext.addEventListener("click", function () { goPage(pgCurrent + 1); });
-  pgInput.addEventListener("change", function () {
-    var v = parseInt(pgInput.value, 10);
-    if (isNaN(v)) { pgInput.value = String(pgCurrent); return; }
-    goPage(v);
-  });
-  pgInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); pgInput.blur(); } });
-  pgPrev.disabled = true;
-  pgInput.value = "1";
-  btnReader.addEventListener("click", function () { showView("reader"); });
-  btnPdf.addEventListener("click", function () { showView("pdf"); });
-  try { if (localStorage.getItem("constitution-view") === "pdf") showView("pdf"); } catch (e) {}
 
   init({
  "title": "The Constitution of the Dexocratic Union",

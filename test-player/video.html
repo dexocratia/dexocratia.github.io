@@ -13,15 +13,13 @@
     --red: #ff0033;
     --blue: #0077ff;
     --gold: #ffc870;
-    --checker: conic-gradient(var(--red) 25%, #fff 0 50%, var(--blue) 0 75%, #fff 0);
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.88);
     color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   button { font: inherit; }
-
-  .band { height: 22px; background: var(--checker) 0 0 / 22px 22px; }
-  .band.bottom { background: conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 22px 22px; }
 
   .page {
     padding-block: 40px 52px;
@@ -30,90 +28,94 @@
   }
   .heading { width: 100%; max-width: 960px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-  .brand i { width: 12px; height: 12px; background: var(--gold); border: 1px solid var(--ink); display: inline-block; }
+  .brand i { width: 12px; height: 12px; background: var(--gold); display: inline-block; border-radius: 2px; }
   .tag { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
 
-  /* The player is a flag: a checkered frame, a black screen, and a checkered seek bar. */
   .player {
     width: 100%; max-width: 960px;
-    padding: 14px;
-    background: var(--bg);
-    border: 2px solid var(--ink);
-    border-radius: 4px;
+    border-radius: 16px; overflow: hidden;
+    background: #000;
+    box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 16px 40px -16px rgba(20,20,19,.35);
     position: relative;
   }
-  .player::before, .player::after {
-    content: ""; position: absolute; left: 0; right: 0; height: 14px; pointer-events: none;
-    background: var(--checker) 0 0 / 14px 14px;
-  }
-  .player::before { top: 0; }
-  .player::after { bottom: 0; background: conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 14px 14px; }
   .player:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-
-  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--ink); overflow: hidden; }
+  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; }
   .screen iframe, .screen #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .hit { position: absolute; inset: 0; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .hit { position: absolute; inset: 0; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 1; }
 
   .big {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 80px; height: 80px; border-radius: 50%;
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    width: 84px; height: 84px; border-radius: 50%;
     display: grid; place-items: center;
-    background: var(--bg); color: var(--ink); border: 2px solid var(--ink); cursor: pointer;
+    background: var(--glass); color: var(--ink);
+    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    border: 0; cursor: pointer;
     transition: transform .15s ease, background .15s ease, opacity .2s ease;
     opacity: 0; pointer-events: none;
   }
   .big.show { opacity: 1; pointer-events: auto; }
-  .big:hover { background: var(--gold); transform: translate(-50%, -50%) scale(1.05); }
+  .big:hover { background: var(--glass-strong); transform: translate(-50%, -50%) scale(1.05); }
   .big:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .big svg { width: 30px; height: 30px; }
+  .big svg { width: 32px; height: 32px; }
 
   .spinner {
-    position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
-    border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: var(--gold);
+    position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 2;
+    border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--gold);
     animation: spin .9s linear infinite; display: none; pointer-events: none;
   }
   .spinner.show { display: block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .notice {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    position: absolute; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center;
     padding: 28px; text-align: center; color: #fff; background: rgba(20,20,19,.94);
     font-size: 15px; line-height: 1.6;
   }
   .notice.show { display: flex; }
   .notice code { background: rgba(255,255,255,.14); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
 
-  .controls { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 6px; margin-top: 14px; }
+  /* Floating glass control bar over the video, like Apple TV. */
+  .controls {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+    display: flex; align-items: center; gap: 6px;
+    height: 58px; padding: 0 10px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+    color: var(--ink);
+  }
   .btn {
     display: grid; place-items: center; flex-shrink: 0;
-    width: 42px; height: 42px; border-radius: 4px; border: 2px solid transparent; background: transparent; color: var(--ink); cursor: pointer;
-    transition: background .15s ease, border-color .15s ease;
+    width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+    transition: background .15s ease;
   }
-  .btn:hover { border-color: var(--ink); background: var(--gold); }
+  .btn:hover { background: rgba(20,20,19,.08); }
   .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .btn svg { width: 22px; height: 22px; }
 
   .time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding: 0 6px; }
   .time b { color: var(--ink); font-weight: 600; }
 
-  /* Seek bar: red and blue checks fill the played part, a white track holds the rest. */
   .progress { position: relative; flex: 1; height: 30px; display: flex; align-items: center; min-width: 80px; }
-  .progress .rail { position: absolute; left: 0; right: 0; height: 12px; background: var(--bg); border: 2px solid var(--ink); }
-  .progress .loaded { position: absolute; left: 0; height: 12px; width: 0; background: repeating-linear-gradient(45deg, rgba(20,20,19,.18) 0 4px, transparent 4px 8px); }
-  .progress .fill { position: absolute; left: 0; height: 12px; width: 0; background: var(--checker) 0 0 / 12px 12px; border-right: 2px solid var(--ink); box-sizing: border-box; }
+  .progress .rail { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: rgba(20,20,19,.16); transition: height .12s ease; }
+  .progress .loaded { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: rgba(20,20,19,.26); transition: height .12s ease; }
+  .progress .fill { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: var(--red); transition: height .12s ease; }
+  .progress:hover .rail, .progress:hover .loaded, .progress:hover .fill,
+  .progress:focus-within .rail, .progress:focus-within .loaded, .progress:focus-within .fill { height: 6px; }
   .progress input[type=range] {
     -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%;
     background: transparent; margin: 0; cursor: pointer;
   }
   .progress input[type=range]:focus { outline: none; }
-  .progress input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .progress input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
   .progress input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 30px; }
   .progress input[type=range]::-moz-range-track { background: transparent; height: 30px; }
   .progress input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 18px; height: 18px; margin-top: 6px; border-radius: 0;
-    background: var(--gold); border: 2px solid var(--ink); opacity: 0; transition: opacity .12s ease;
+    -webkit-appearance: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%;
+    background: var(--red); border: 0; opacity: 0; transition: opacity .12s ease;
   }
-  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); opacity: 0; }
+  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 0; opacity: 0; }
   .progress:hover input[type=range]::-webkit-slider-thumb, .progress:focus-within input[type=range]::-webkit-slider-thumb,
   .progress input[type=range]:active::-webkit-slider-thumb { opacity: 1; }
   .progress:hover input[type=range]::-moz-range-thumb, .progress:focus-within input[type=range]::-moz-range-thumb { opacity: 1; }
@@ -125,20 +127,21 @@
   }
   .volume:hover input[type=range], .volume:focus-within input[type=range] { width: 92px; opacity: 1; }
   .volume input[type=range]::-webkit-slider-runnable-track {
-    height: 10px; border: 2px solid var(--ink); background: linear-gradient(var(--red), var(--red)) 0 0 / var(--v, 100%) 100% no-repeat, var(--bg);
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(var(--blue), var(--blue)) 0 0 / var(--v, 100%) 100% no-repeat, rgba(20,20,19,.16);
   }
-  .volume input[type=range]::-moz-range-track { height: 10px; border: 2px solid var(--ink); background: var(--bg); }
-  .volume input[type=range]::-moz-range-progress { height: 10px; background: var(--red); }
-  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); }
-  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); }
+  .volume input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(20,20,19,.16); }
+  .volume input[type=range]::-moz-range-progress { height: 4px; background: var(--blue); border-radius: 2px; }
+  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--blue); border: 0; }
+  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--blue); border: 0; }
   .volume input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
   .caption { font-size: 14px; color: var(--muted); margin: 0; text-align: center; max-width: 60ch; line-height: 1.6; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
-
 <main class="page">
   <header class="heading">
     <div class="brand"><i aria-hidden="true"></i>Dexocratia</div>
@@ -152,29 +155,27 @@
       <button class="big" id="big" type="button" aria-label="Play"></button>
       <div class="spinner" id="spin" aria-hidden="true"></div>
       <div class="notice" id="notice" role="status"></div>
-    </div>
 
-    <div class="controls">
-      <button class="btn" id="play" type="button" aria-label="Play"></button>
-      <span class="time" id="time"><b>0:00</b> / 0:00</span>
-      <div class="progress" id="progress">
-        <div class="rail"></div>
-        <div class="loaded" id="loaded"></div>
-        <div class="fill" id="fill"></div>
-        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <div class="controls">
+        <button class="btn" id="play" type="button" aria-label="Play"></button>
+        <span class="time" id="time"><b>0:00</b> / 0:00</span>
+        <div class="progress" id="progress">
+          <div class="rail"></div>
+          <div class="loaded" id="loaded"></div>
+          <div class="fill" id="fill"></div>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        </div>
+        <div class="volume">
+          <button class="btn" id="mute" type="button" aria-label="Mute"></button>
+          <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
+        </div>
+        <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
-      <div class="volume">
-        <button class="btn" id="mute" type="button" aria-label="Mute"></button>
-        <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
-      </div>
-      <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
     </div>
   </div>
 
   <p class="caption">Hosted on the Dexocratia website.</p>
 </main>
-
-<div class="band bottom" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -184,11 +185,11 @@
   var ICON = {
     play:   '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 4.5L18.5 12L5.5 19.5Z"/></svg>',
     pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
-    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
-    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
-    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
-    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
+    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
   };
 
   var player = $('player'), notice = $('notice'), spin = $('spin');
@@ -217,7 +218,6 @@
     else { icon = ICON.play; label = 'Play'; }
     playBtn.innerHTML = icon; playBtn.setAttribute('aria-label', label);
     big.innerHTML = icon; big.setAttribute('aria-label', label);
-    big.classList.toggle('is-pause', isPlaying() && !ended);
     big.classList.toggle('show', !isPlaying() || ended);
   }
 

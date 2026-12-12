@@ -38,10 +38,6 @@ This repository holds the website's source files 📂 Changes to the live site a
 - 📧 Email: [dexocratia@gmail.com](mailto:dexocratia@gmail.com)
 - 💬 Discord: [discord.gg/YuyruNTsQp](https://discord.gg/YuyruNTsQp)
 
----
-
-🏁 &copy; Federal Government Of The Dexocratic Union 🏁
-
 ## 🤝 Contributions
 
 The Dexocratic Union acknowledges the people and tools that help develop and maintain its official website 🌐

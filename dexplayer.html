@@ -158,11 +158,19 @@
 
 
   .subtitle-panel {
-    display: none; width: 100%; max-width: 960px; padding: 18px;
-    border: 1px solid #e5e3dc; border-radius: 14px; background: #f8f7f3;
-    color: #141413; gap: 12px;
+    display: none; position: absolute; z-index: 3;
+    left: 12px; right: 12px; bottom: 82px;
+    max-height: calc(100% - 100px); overflow: auto;
+    padding: 16px; border: 1px solid #e5e3dc; border-radius: 14px;
+    background: #f8f7f3; color: #141413; gap: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
   }
   .subtitle-panel.open { display: grid; }
+  .embed-only .subtitle-panel { left: 10px; right: 10px; bottom: 78px; }
+  @media (max-width: 520px) {
+    .subtitle-panel { left: 8px; right: 8px; bottom: 74px; padding: 12px; max-height: calc(100% - 88px); }
+    .subtitle-row { gap: 7px; }
+  }
   .subtitle-heading { font: 700 16px "Space Grotesk", Inter, sans-serif; }
   .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .subtitle-panel input[type=file] { max-width: 100%; font: inherit; font-size: 13px; }
@@ -221,20 +229,20 @@
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
     </div>
-  </div>
 
-  <section class="subtitle-panel" id="subtitlePanel" aria-label="Subtitle tools">
-    <div class="subtitle-heading">DexPlayer subtitle tools</div>
-    <div class="subtitle-row">
-      <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
-      <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
-    </div>
-    <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Loading the Rust subtitle engine…</div>
-    <div class="subtitle-row">
-      <input id="subtitleSearch" type="search" placeholder="Search subtitles…" aria-label="Search subtitles" disabled>
-    </div>
-    <div class="subtitle-results" id="subtitleResults" aria-live="polite"></div>
-  </section>
+    <section class="subtitle-panel" id="subtitlePanel" aria-label="Subtitle tools">
+      <div class="subtitle-heading">DexPlayer subtitle tools</div>
+      <div class="subtitle-row">
+        <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
+        <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
+      </div>
+      <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Loading the Rust subtitle engine…</div>
+      <div class="subtitle-row">
+        <input id="subtitleSearch" type="search" placeholder="Search subtitles…" aria-label="Search subtitles" disabled>
+      </div>
+      <div class="subtitle-results" id="subtitleResults" aria-live="polite"></div>
+    </section>
+  </div>
 
   <p class="caption">Hosted on the Dexocratia website.</p>
 </main>
@@ -338,7 +346,7 @@
       subtitleSearch.disabled = !subtitleText;
       setSubtitleStatus('Rust/WebAssembly subtitle engine ready. Load a .vtt file to begin.');
     } catch (error) {
-      setSubtitleStatus('The Rust subtitle engine is not ready yet. The WebAssembly build may still be running; refresh this page shortly.');
+      setSubtitleStatus('Subtitle tools could not start. Check your connection and reload DexPlayer.');
       console.error('DexPlayer WebAssembly could not be loaded:', error);
     }
   }

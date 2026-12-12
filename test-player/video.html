@@ -13,8 +13,11 @@
     --red: #ff0033;
     --blue: #0077ff;
     --gold: #ffc870;
-    --glass: rgba(255, 255, 255, 0.72);
-    --glass-strong: rgba(255, 255, 255, 0.88);
+    --glass: rgba(28, 28, 27, 0.58);
+    --glass-strong: rgba(28, 28, 27, 0.78);
+    --text: #f4f2ec;
+    --text-muted: #b9b7af;
+    --flag-grad: linear-gradient(90deg, var(--red), var(--blue));
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -47,8 +50,8 @@
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
     width: 84px; height: 84px; border-radius: 50%;
     display: grid; place-items: center;
-    background: var(--glass); color: var(--ink);
-    -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+    background: var(--glass); color: var(--text);
+    -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%);
     border: 0; cursor: pointer;
     transition: transform .15s ease, background .15s ease, opacity .2s ease;
     opacity: 0; pointer-events: none;
@@ -60,47 +63,49 @@
 
   .spinner {
     position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 2;
-    border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--gold);
+    border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold);
     animation: spin .9s linear infinite; display: none; pointer-events: none;
   }
   .spinner.show { display: block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .notice {
-    position: absolute; inset: 0; z-index: 3; display: none; align-items: center; justify-content: center;
+    position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center;
     padding: 28px; text-align: center; color: #fff; background: rgba(20,20,19,.94);
     font-size: 15px; line-height: 1.6;
   }
   .notice.show { display: flex; }
   .notice code { background: rgba(255,255,255,.14); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
 
-  /* Floating glass control bar over the video, like Apple TV. */
+  /* Floating dark glass control bar over the video. */
   .controls {
     position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
     display: flex; align-items: center; gap: 6px;
     height: 58px; padding: 0 10px;
     background: var(--glass);
-    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%); backdrop-filter: blur(18px) saturate(120%);
     border-radius: 14px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.18);
-    color: var(--ink);
+    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    color: var(--text);
   }
   .btn {
     display: grid; place-items: center; flex-shrink: 0;
-    width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+    width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--text); cursor: pointer;
     transition: background .15s ease;
   }
-  .btn:hover { background: rgba(20,20,19,.08); }
+  .btn:hover { background: rgba(255,255,255,.12); }
   .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .btn svg { width: 22px; height: 22px; }
+  .btn.star svg { width: 22px; height: 22px; }
+  .btn[aria-expanded="true"] { background: rgba(255,255,255,.14); }
 
-  .time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding: 0 6px; }
-  .time b { color: var(--ink); font-weight: 600; }
+  .time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; padding: 0 6px; }
+  .time b { color: var(--text); font-weight: 600; }
 
   .progress { position: relative; flex: 1; height: 30px; display: flex; align-items: center; min-width: 80px; }
-  .progress .rail { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: rgba(20,20,19,.16); transition: height .12s ease; }
-  .progress .loaded { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: rgba(20,20,19,.26); transition: height .12s ease; }
-  .progress .fill { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: var(--red); transition: height .12s ease; }
+  .progress .rail { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); transition: height .12s ease; }
+  .progress .loaded { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: rgba(255,255,255,.34); transition: height .12s ease; }
+  .progress .fill { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: var(--flag-grad); transition: height .12s ease; }
   .progress:hover .rail, .progress:hover .loaded, .progress:hover .fill,
   .progress:focus-within .rail, .progress:focus-within .loaded, .progress:focus-within .fill { height: 6px; }
   .progress input[type=range] {
@@ -113,9 +118,9 @@
   .progress input[type=range]::-moz-range-track { background: transparent; height: 30px; }
   .progress input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%;
-    background: var(--red); border: 0; opacity: 0; transition: opacity .12s ease;
+    background: #fff; border: 0; opacity: 0; transition: opacity .12s ease;
   }
-  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 0; opacity: 0; }
+  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; opacity: 0; }
   .progress:hover input[type=range]::-webkit-slider-thumb, .progress:focus-within input[type=range]::-webkit-slider-thumb,
   .progress input[type=range]:active::-webkit-slider-thumb { opacity: 1; }
   .progress:hover input[type=range]::-moz-range-thumb, .progress:focus-within input[type=range]::-moz-range-thumb { opacity: 1; }
@@ -128,13 +133,34 @@
   .volume:hover input[type=range], .volume:focus-within input[type=range] { width: 92px; opacity: 1; }
   .volume input[type=range]::-webkit-slider-runnable-track {
     height: 4px; border-radius: 2px;
-    background: linear-gradient(var(--blue), var(--blue)) 0 0 / var(--v, 100%) 100% no-repeat, rgba(20,20,19,.16);
+    background: linear-gradient(var(--blue), var(--blue)) 0 0 / var(--v, 100%) 100% no-repeat, rgba(255,255,255,.22);
   }
-  .volume input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(20,20,19,.16); }
+  .volume input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
   .volume input[type=range]::-moz-range-progress { height: 4px; background: var(--blue); border-radius: 2px; }
-  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--blue); border: 0; }
-  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--blue); border: 0; }
+  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #fff; border: 0; }
+  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
   .volume input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* Star menu: a dark glass panel with a flag-style star for the chosen option. */
+  .menu {
+    position: absolute; right: 12px; bottom: 80px; z-index: 3;
+    min-width: 200px; padding: 8px;
+    background: var(--glass-strong); color: var(--text);
+    -webkit-backdrop-filter: blur(18px) saturate(120%); backdrop-filter: blur(18px) saturate(120%);
+    border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    display: none;
+  }
+  .menu.open { display: block; }
+  .menu h3 { margin: 4px 10px 8px; font: 600 12px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+  .menu .opt {
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); cursor: pointer; text-align: left; font-size: 14px;
+  }
+  .menu .opt:hover { background: rgba(255,255,255,.12); }
+  .menu .opt:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .menu .opt[aria-checked="true"] { font-weight: 600; }
+  .menu .opt svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .menu .opt .sub { margin-left: auto; font-size: 12px; color: var(--text-muted); }
 
   .caption { font-size: 14px; color: var(--muted); margin: 0; text-align: center; max-width: 60ch; line-height: 1.6; }
 
@@ -156,6 +182,11 @@
       <div class="spinner" id="spin" aria-hidden="true"></div>
       <div class="notice" id="notice" role="status"></div>
 
+      <div class="menu" id="menu" role="menu" aria-label="Quality">
+        <h3>Quality</h3>
+        <div id="options"></div>
+      </div>
+
       <div class="controls">
         <button class="btn" id="play" type="button" aria-label="Play"></button>
         <span class="time" id="time"><b>0:00</b> / 0:00</span>
@@ -169,6 +200,7 @@
           <button class="btn" id="mute" type="button" aria-label="Mute"></button>
           <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
         </div>
+        <button class="btn star" id="star" type="button" aria-label="Quality" aria-haspopup="true" aria-expanded="false"></button>
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
     </div>
@@ -189,14 +221,26 @@
     volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
     muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
     full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+    star:   '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.34L12 17.3l-5.7 3 1.09-6.34-4.61-4.49 6.37-.93z" fill="#ffc870" stroke="#ffc870" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+    starOpen: '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.34L12 17.3l-5.7 3 1.09-6.34-4.61-4.49 6.37-.93z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
   };
 
   var player = $('player'), notice = $('notice'), spin = $('spin');
   var hit = $('hit'), big = $('big'), playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
+  var starBtn = $('star'), menu = $('menu'), options = $('options');
   var seek = $('seek'), vol = $('vol'), fill = $('fill'), loaded = $('loaded'), timeEl = $('time');
 
   var yt = null, ready = false, timer = null, dragging = false, ended = false, state = -1;
+  var current = 'auto';
+
+  // YouTube does not expose bitrates. These tiers map its quality levels to plain labels.
+  var TIERS = [
+    { id: 'auto', label: 'Auto', levels: null },
+    { id: 'high', label: 'High', levels: ['highres', 'hd2160', 'hd1440', 'hd1080', 'hd720'] },
+    { id: 'medium', label: 'Medium', levels: ['large', 'medium'] },
+    { id: 'low', label: 'Low', levels: ['small', 'tiny'] }
+  ];
 
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
@@ -291,6 +335,67 @@
     paintVolume();
   });
 
+  // Star menu
+  function available() { return ready && yt.getAvailableQualityLevels ? (yt.getAvailableQualityLevels() || []) : []; }
+
+  function tierAvailable(t) {
+    if (!t.levels) return true;
+    var have = available();
+    if (!have.length) return true;
+    return t.levels.some(function (l) { return have.indexOf(l) !== -1; });
+  }
+
+  function buildMenu() {
+    options.innerHTML = '';
+    TIERS.forEach(function (t) {
+      if (!tierAvailable(t)) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.setAttribute('role', 'menuitemradio');
+      var on = current === t.id;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.innerHTML = (on ? ICON.star : ICON.starOpen) + '<span>' + t.label + '</span>';
+      b.addEventListener('click', function () { choose(t); });
+      options.appendChild(b);
+    });
+  }
+
+  function choose(t) {
+    current = t.id;
+    if (ready && t.levels && yt.setPlaybackQuality) {
+      var have = available();
+      var pick = t.levels.filter(function (l) { return have.indexOf(l) !== -1; })[0];
+      if (pick) yt.setPlaybackQuality(pick);
+    } else if (ready && yt.setPlaybackQuality) {
+      yt.setPlaybackQuality('default');
+    }
+    buildMenu();
+    closeMenu();
+  }
+
+  function openMenu() {
+    buildMenu();
+    menu.classList.add('open');
+    starBtn.setAttribute('aria-expanded', 'true');
+    var first = options.querySelector('[aria-checked="true"]') || options.querySelector('button');
+    if (first) first.focus();
+  }
+  function closeMenu() {
+    menu.classList.remove('open');
+    starBtn.setAttribute('aria-expanded', 'false');
+  }
+  starBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.classList.contains('open')) closeMenu(); else openMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && e.target !== starBtn) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); starBtn.focus(); }
+  });
+
   function fullscreenEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
   fsBtn.addEventListener('click', function () {
     if (fullscreenEl()) {
@@ -338,6 +443,7 @@
           paintVolume();
           paintPlay();
           tick();
+          buildMenu();
         },
         onStateChange: function (e) {
           state = e.data;
@@ -359,6 +465,7 @@
   s.onerror = function () { showNotice('Could not reach YouTube. Check your connection and reload.'); };
   document.head.appendChild(s);
 
+  starBtn.innerHTML = ICON.star;
   paintPlay();
   paintVolume();
   paintFs();

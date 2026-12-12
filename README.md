@@ -14,7 +14,7 @@ The Dexocratic Union is a micronation formed by a union of two states 🤝
 
 ## 🗳️ Ideology
 
-Our ideology is **Dexocracy** 🌍: a democracy that is free 🕊️, direct 📣, fair ⚖️, negative secular 🔎, and pro-earth 🌱.
+Our ideology is **Dexocracy** 🌍: a democracy that is free 🕊️, direct 📣, fair ⚖️, negative secular ⚛️, and pro-earth 🌱.
 
 ## 👑 Government
 

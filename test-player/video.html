@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dexocratia Video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+  :root { --bg:#ffffff; --fg:#141413; --muted:#5c5c58; --track:#e7e5df; --red:#ff0033; --blue:#0077ff; --gold:#ffc870; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font-family:Inter, system-ui, sans-serif; }
+  .flag { height:20px; background:conic-gradient(var(--red) 25%, #fff 0 50%, var(--blue) 0 75%, #fff 0) 0 0/40px 40px; }
+  .flag.bottom { background:conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0/40px 40px; }
+  main { padding-block:40px; padding-inline:max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .head { display:flex; align-items:center; gap:10px; font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; font-size:20px; }
+  .head i { width:12px; height:12px; display:inline-block; background:var(--gold); }
+
+  .frame { width:100%; max-width:960px; border:1px solid var(--fg); border-radius:4px; overflow:hidden; background:var(--bg); display:flex; flex-direction:column; outline:none; }
+  .frame:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  .stage { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .stage iframe, .stage #yt { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .msg { position:absolute; inset:0; display:none; align-items:center; justify-content:center; padding:24px; text-align:center; color:#fff; background:rgba(0,0,0,.82); font-size:15px; line-height:1.5; }
+  .msg.show { display:flex; }
+  .msg code { background:#222; padding:2px 6px; border-radius:3px; }
+
+  .bar { display:flex; align-items:center; gap:12px; padding:8px 12px; border-top:1px solid var(--fg); background:var(--bg); flex-wrap:wrap; }
+  .btn { display:inline-grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid var(--fg); border-radius:4px; background:var(--bg); color:var(--fg); cursor:pointer; flex-shrink:0; }
+  .btn:hover { background:var(--gold); }
+  .btn:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .btn svg { width:22px; height:22px; }
+  .time { font-size:14px; font-variant-numeric:tabular-nums; color:var(--muted); min-width:96px; white-space:nowrap; }
+
+  .seek { position:relative; flex:1 1 220px; min-width:140px; height:24px; }
+  .seek .track, .seek .buf, .seek .played { position:absolute; left:0; top:10px; height:4px; }
+  .seek .track { right:0; background:var(--track); }
+  .seek .buf { width:0; background:rgba(0,119,255,.3); }
+  .seek .played { width:0; background:var(--red); }
+  input[type=range] { -webkit-appearance:none; appearance:none; background:transparent; margin:0; width:100%; height:24px; cursor:pointer; position:relative; }
+  input[type=range]:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  input[type=range]::-webkit-slider-runnable-track { background:transparent; height:24px; }
+  input[type=range]::-moz-range-track { background:transparent; height:24px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; margin-top:5px; background:var(--gold); border:1px solid var(--fg); border-radius:0; }
+  input[type=range]::-moz-range-thumb { width:12px; height:12px; background:var(--gold); border:1px solid var(--fg); border-radius:0; }
+  .vol { width:84px; flex:0 0 84px; background:linear-gradient(var(--blue), var(--blue)) left center/100% 4px no-repeat; }
+
+  .note { font-size:14px; color:var(--muted); margin:0; text-align:center; max-width:60ch; }
+
+  .frame:fullscreen { max-width:none; width:100%; height:100%; border:0; border-radius:0; }
+  .frame:fullscreen .stage { aspect-ratio:auto; flex:1; }
+  .frame:-webkit-full-screen { max-width:none; width:100%; height:100%; border:0; border-radius:0; }
+  .frame:-webkit-full-screen .stage { aspect-ratio:auto; flex:1; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<main>
+  <div class="head"><i aria-hidden="true"></i>Dexocratia</div>
+
+  <div class="frame" id="frame" tabindex="0" aria-label="Video player. Space to play or pause, left and right arrows to seek.">
+    <div class="stage">
+      <div id="yt"></div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="play" type="button" aria-label="Play"></button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <div class="seek">
+        <div class="track"></div>
+        <div class="buf" id="buf"></div>
+        <div class="played" id="played"></div>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      </div>
+      <button class="btn" id="mute" type="button" aria-label="Mute"></button>
+      <input class="vol" id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
+      <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
+    </div>
+  </div>
+
+  <p class="note">Local test of a custom control bar around the YouTube embed.</p>
+</main>
+<div class="flag bottom" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var VIDEO_ID = '9V_OTztSYWs';
+
+  var ICON = {
+    play:   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    pause:  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+    vol:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('frame'), msg = $('msg');
+  var playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
+  var seek = $('seek'), vol = $('vol'), played = $('played'), buf = $('buf'), timeEl = $('time');
+
+  playBtn.innerHTML = ICON.play;
+  muteBtn.innerHTML = ICON.vol;
+  fsBtn.innerHTML = ICON.full;
+
+  var player = null, ready = false, timer = null, dragging = false, ended = false;
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    var mm = h ? String(m).padStart(2, '0') : String(m);
+    return (h ? h + ':' : '') + mm + ':' + String(r).padStart(2, '0');
+  }
+  function showMsg(html) { msg.innerHTML = html; msg.classList.add('show'); }
+  function hideMsg() { msg.classList.remove('show'); }
+
+  if (location.protocol === 'file:') {
+    showMsg('YouTube blocks embeds on pages opened straight from a file.<br>Serve this folder instead: <code>python3 -m http.server 8000</code> then open <code>http://localhost:8000/video.html</code>');
+  }
+
+  function setPlayIcon(state) {
+    var playing = state === 1 || state === 3;
+    if (ended) { playBtn.innerHTML = ICON.replay; playBtn.setAttribute('aria-label', 'Replay'); return; }
+    playBtn.innerHTML = playing ? ICON.pause : ICON.play;
+    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  function tick() {
+    if (!ready || dragging) return;
+    var dur = player.getDuration() || 0, cur = player.getCurrentTime() || 0;
+    var frac = dur ? cur / dur : 0;
+    played.style.width = (frac * 100) + '%';
+    buf.style.width = ((player.getVideoLoadedFraction() || 0) * 100) + '%';
+    seek.value = Math.round(frac * 1000);
+    timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+  }
+  function startTimer() { if (!timer) timer = setInterval(tick, 250); }
+  function stopTimer() { clearInterval(timer); timer = null; tick(); }
+
+  function toggle() {
+    if (!ready) return;
+    var st = player.getPlayerState();
+    if (ended) { player.seekTo(0, true); player.playVideo(); return; }
+    if (st === 1 || st === 3) player.pauseVideo(); else player.playVideo();
+  }
+  function seekBy(sec) {
+    if (!ready) return;
+    var dur = player.getDuration() || 0;
+    player.seekTo(Math.min(dur, Math.max(0, player.getCurrentTime() + sec)), true);
+    tick();
+  }
+
+  playBtn.addEventListener('click', toggle);
+
+  seek.addEventListener('input', function () {
+    if (!ready) return;
+    dragging = true;
+    var dur = player.getDuration() || 0, frac = seek.value / 1000;
+    played.style.width = (frac * 100) + '%';
+    timeEl.textContent = fmt(frac * dur) + ' / ' + fmt(dur);
+  });
+  seek.addEventListener('change', function () {
+    if (!ready) return;
+    var dur = player.getDuration() || 0;
+    ended = false;
+    player.seekTo((seek.value / 1000) * dur, true);
+    dragging = false;
+  });
+
+  function syncVolumeIcon() {
+    var m = ready && (player.isMuted() || player.getVolume() === 0);
+    muteBtn.innerHTML = m ? ICON.muted : ICON.vol;
+    muteBtn.setAttribute('aria-label', m ? 'Unmute' : 'Mute');
+  }
+  muteBtn.addEventListener('click', function () {
+    if (!ready) return;
+    if (player.isMuted() || player.getVolume() === 0) {
+      player.unMute();
+      if (player.getVolume() === 0) { player.setVolume(60); vol.value = 60; }
+    } else { player.mute(); }
+    syncVolumeIcon();
+  });
+  vol.addEventListener('input', function () {
+    if (!ready) return;
+    var v = Number(vol.value);
+    player.setVolume(v);
+    if (v > 0 && player.isMuted()) player.unMute();
+    syncVolumeIcon();
+  });
+
+  fsBtn.addEventListener('click', function () {
+    var el = frame;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) { var p = req.call(el); if (p && p.catch) p.catch(function () {}); }
+    }
+  });
+
+  // Keyboard shortcuts only while the player has focus (no global handlers).
+  frame.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'BUTTON') { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; if (t === 'INPUT') return; }
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seekBy(-5); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); seekBy(5); }
+    else if (e.key === 'm') { e.preventDefault(); muteBtn.click(); }
+    else if (e.key === 'f') { e.preventDefault(); fsBtn.click(); }
+  });
+
+  var ERRORS = {
+    2:   'This video link looks invalid.',
+    5:   'The video could not be played in this player.',
+    100: 'This video was not found. It may be private or removed.',
+    101: 'The owner of this video does not allow it to be embedded.',
+    150: 'The owner of this video does not allow it to be embedded.',
+    153: 'YouTube could not verify where this page is loaded from. Open it over http or https, not from a file.'
+  };
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('yt', {
+      videoId: VIDEO_ID,
+      host: 'https://www.youtube-nocookie.com',
+      playerVars: { controls: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, fs: 0, disablekb: 1 },
+      events: {
+        onReady: function () {
+          ready = true;
+          vol.value = player.getVolume();
+          syncVolumeIcon();
+          tick();
+        },
+        onStateChange: function (e) {
+          var s = e.data;
+          ended = (s === 0);
+          setPlayIcon(s);
+          if (s === 1 || s === 3) startTimer(); else stopTimer();
+        },
+        onError: function (e) {
+          showMsg(ERRORS[e.data] || ('The video could not be loaded (code ' + e.data + ').'));
+        }
+      }
+    });
+  };
+
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.async = true;
+  s.onerror = function () { showMsg('Could not reach YouTube. Check your connection and reload.'); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

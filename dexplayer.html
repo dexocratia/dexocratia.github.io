@@ -139,7 +139,7 @@
   .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
   .volume input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-  .quality-menu {
+  .quality-menu, .speed-menu {
     display: none; position: absolute; z-index: 4; right: 12px; bottom: 82px;
     width: min(230px, calc(100% - 24px)); padding: 8px;
     border: 1px solid rgba(255,255,255,.14); border-radius: 13px;
@@ -147,19 +147,19 @@
     -webkit-backdrop-filter: blur(22px) saturate(115%); backdrop-filter: blur(22px) saturate(115%);
     box-shadow: 0 10px 32px rgba(0,0,0,.38);
   }
-  .quality-menu.open { display: grid; gap: 3px; }
-  .quality-menu-title { padding: 7px 9px 9px; color: var(--text-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  .quality-option {
+  .quality-menu.open, .speed-menu.open { display: grid; gap: 3px; }
+  .quality-menu-title, .speed-menu-title { padding: 7px 9px 9px; color: var(--text-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .quality-option, .speed-option {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; padding: 10px 9px; border: 0; border-radius: 8px;
     background: transparent; color: var(--text); text-align: left; font: inherit; font-size: 13px; cursor: pointer;
   }
-  .quality-option:hover, .quality-option[aria-checked="true"] { background: rgba(255,255,255,.12); }
-  .quality-option small { color: var(--text-muted); font-size: 11px; }
-  .quality-option svg { width: 16px; height: 16px; }
-  .quality-menu-status { padding: 7px 9px; color: var(--text-muted); font-size: 11px; line-height: 1.4; }
-  .quality-menu button:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
-  @media (max-width: 520px) { .quality-menu { right: 8px; bottom: 74px; } }
+  .quality-option:hover, .quality-option[aria-checked="true"], .speed-option:hover, .speed-option[aria-checked="true"] { background: rgba(255,255,255,.12); }
+  .quality-option small, .speed-option small { color: var(--text-muted); font-size: 11px; }
+  .quality-option svg, .speed-option svg { width: 16px; height: 16px; }
+  .quality-menu-status, .speed-menu-status { padding: 7px 9px; color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+  .quality-menu button:focus-visible, .speed-menu button:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+  @media (max-width: 520px) { .quality-menu, .speed-menu { right: 8px; bottom: 74px; } }
 
   .caption { font-size: 14px; color: var(--muted); margin: 0; text-align: center; max-width: 60ch; line-height: 1.6; }
 
@@ -267,12 +267,17 @@
         </div>
         <button class="btn" id="captions" type="button" aria-label="Subtitles" aria-expanded="false" title="Subtitles"></button>
         <button class="btn" id="quality" type="button" aria-label="Video quality" aria-expanded="false" title="Quality"></button>
+        <button class="btn" id="speed" type="button" aria-label="Playback speed" aria-expanded="false" title="Playback speed"></button>
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
       <div class="quality-menu" id="qualityMenu" role="radiogroup" aria-label="Video quality">
         <div class="quality-menu-title">Video quality</div>
         <div id="qualityOptions"></div>
         <div class="quality-menu-status" id="qualityStatus">Detecting video quality…</div>
+      </div>
+      <div class="speed-menu" id="speedMenu" role="radiogroup" aria-label="Playback speed">
+        <div class="speed-menu-title">Playback speed</div>
+        <div id="speedOptions"></div>
       </div>
     </div>
 
@@ -306,6 +311,7 @@
   var ICON = {
     play:   '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 4.5L18.5 12L5.5 19.5Z"/></svg>',
     pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
+    speed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.2"/></svg>',
     quality: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>',
     captions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h2M14 10h3M14 14h3"/></svg>',
@@ -324,6 +330,8 @@
   captionsBtn.innerHTML = ICON.captions;
   var qualityBtn = $('quality'), qualityMenu = $('qualityMenu'), qualityOptions = $('qualityOptions'), qualityStatus = $('qualityStatus');
   qualityBtn.innerHTML = ICON.quality;
+  var speedBtn = $('speed'), speedMenu = $('speedMenu'), speedOptions = $('speedOptions');
+  speedBtn.innerHTML = ICON.speed;
   var qualitySources = [], activeQuality = 'original', pendingSeek = null, resumeAfterSwitch = false;
   var subtitleFile = $('subtitleFile'), subtitleSearch = $('subtitleSearch');
   var subtitleStatus = $('subtitleStatus'), subtitleResults = $('subtitleResults');
@@ -506,6 +514,44 @@
 
   loadSubtitleEngine();
 
+  var playbackRates = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+  function renderSpeedOptions() {
+    speedOptions.replaceChildren();
+    playbackRates.forEach(function (rate) {
+      var option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'speed-option';
+      option.setAttribute('role', 'radio');
+      option.setAttribute('aria-checked', String(v.playbackRate === rate));
+      var label = document.createElement('span');
+      label.textContent = rate === 1 ? 'Normal' : rate + '×';
+      option.appendChild(label);
+      if (v.playbackRate === rate) {
+        var check = document.createElement('span');
+        check.innerHTML = ICON.check;
+        option.appendChild(check);
+      }
+      option.addEventListener('click', function () {
+        v.playbackRate = rate;
+        renderSpeedOptions();
+        speedMenu.classList.remove('open');
+        speedBtn.setAttribute('aria-expanded', 'false');
+      });
+      speedOptions.appendChild(option);
+    });
+  }
+  renderSpeedOptions();
+  v.addEventListener('ratechange', renderSpeedOptions);
+  speedBtn.addEventListener('click', function () {
+    var open = speedMenu.classList.toggle('open');
+    speedBtn.setAttribute('aria-expanded', String(open));
+    qualityMenu.classList.remove('open');
+    qualityBtn.setAttribute('aria-expanded', 'false');
+    subtitlePanel.classList.remove('open');
+    captionsBtn.setAttribute('aria-expanded', 'false');
+    if (open) renderSpeedOptions();
+  });
+
   function qualityLabel(height) { return height ? height + 'p' : 'Original'; }
   function renderQualityOptions() {
     qualityOptions.replaceChildren();
@@ -577,6 +623,8 @@
   qualityBtn.addEventListener('click', function () {
     var open = qualityMenu.classList.toggle('open');
     qualityBtn.setAttribute('aria-expanded', String(open));
+    speedMenu.classList.remove('open');
+    speedBtn.setAttribute('aria-expanded', 'false');
     if (open) {
       subtitlePanel.classList.remove('open');
       captionsBtn.setAttribute('aria-expanded', 'false');
@@ -586,6 +634,10 @@
     if (!qualityMenu.contains(event.target) && event.target !== qualityBtn) {
       qualityMenu.classList.remove('open');
       qualityBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (!speedMenu.contains(event.target) && event.target !== speedBtn) {
+      speedMenu.classList.remove('open');
+      speedBtn.setAttribute('aria-expanded', 'false');
     }
   });
   v.addEventListener('loadedmetadata', function () {

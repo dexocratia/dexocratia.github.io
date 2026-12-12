@@ -9,63 +9,68 @@
   :root {
     --bg: #ffffff;
     --ink: #141413;
-    --muted: #6b6a66;
-    --line: rgba(20, 20, 19, 0.12);
-    --track: rgba(20, 20, 19, 0.14);
+    --muted: #5c5c58;
     --red: #ff0033;
     --blue: #0077ff;
     --gold: #ffc870;
+    --checker: conic-gradient(var(--red) 25%, #fff 0 50%, var(--blue) 0 75%, #fff 0);
     color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   button { font: inherit; }
 
-  .band { height: 14px; background: conic-gradient(var(--red) 25%, #fff 0 50%, var(--blue) 0 75%, #fff 0) 0 0 / 28px 28px; }
-  .band.bottom { background: conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 28px 28px; }
+  .band { height: 22px; background: var(--checker) 0 0 / 22px 22px; }
+  .band.bottom { background: conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 22px 22px; }
 
   .page {
-    padding-block: 36px 48px;
+    padding-block: 40px 52px;
     padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
-    display: flex; flex-direction: column; align-items: center; gap: 22px;
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
   }
   .heading { width: 100%; max-width: 960px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
-  .brand i { width: 10px; height: 10px; background: var(--gold); display: inline-block; }
+  .brand i { width: 12px; height: 12px; background: var(--gold); border: 1px solid var(--ink); display: inline-block; }
   .tag { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
 
+  /* The player is a flag: a checkered frame, a black screen, and a checkered seek bar. */
   .player {
     width: 100%; max-width: 960px;
-    border-radius: 10px; overflow: hidden;
-    background: #0d0d0c;
-    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -12px rgba(20,20,19,.28);
+    padding: 14px;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
     position: relative;
   }
+  .player::before, .player::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 14px; pointer-events: none;
+    background: var(--checker) 0 0 / 14px 14px;
+  }
+  .player::before { top: 0; }
+  .player::after { bottom: 0; background: conic-gradient(var(--blue) 25%, #fff 0 50%, var(--red) 0 75%, #fff 0) 0 0 / 14px 14px; }
   .player:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; }
-  .screen iframe, .screen #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-  /* Tap-to-toggle surface sits over the video. The YouTube controls are off. */
+  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--ink); overflow: hidden; }
+  .screen iframe, .screen #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .hit { position: absolute; inset: 0; background: transparent; border: 0; padding: 0; cursor: pointer; }
 
   .big {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 76px; height: 76px; border-radius: 50%;
+    width: 80px; height: 80px; border-radius: 50%;
     display: grid; place-items: center;
-    background: rgba(255,255,255,.96); color: var(--ink); border: 0; cursor: pointer;
-    box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    background: var(--bg); color: var(--ink); border: 2px solid var(--ink); cursor: pointer;
     transition: transform .15s ease, background .15s ease, opacity .2s ease;
     opacity: 0; pointer-events: none;
   }
   .big.show { opacity: 1; pointer-events: auto; }
-  .big:hover { background: var(--gold); transform: translate(-50%, -50%) scale(1.04); }
+  .big:hover { background: var(--gold); transform: translate(-50%, -50%) scale(1.05); }
   .big:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .big svg { width: 30px; height: 30px; margin-left: 4px; }
   .big.is-pause svg { margin-left: 0; }
 
   .spinner {
-    position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px;
-    border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--gold);
+    position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+    border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: var(--gold);
     animation: spin .9s linear infinite; display: none; pointer-events: none;
   }
   .spinner.show { display: block; }
@@ -73,61 +78,60 @@
 
   .notice {
     position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    padding: 28px; text-align: center; color: #fff; background: rgba(13,13,12,.92);
+    padding: 28px; text-align: center; color: #fff; background: rgba(20,20,19,.94);
     font-size: 15px; line-height: 1.6;
   }
   .notice.show { display: flex; }
-  .notice code { background: rgba(255,255,255,.12); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  .notice code { background: rgba(255,255,255,.14); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
 
-  .controls {
-    display: flex; align-items: center; gap: 6px;
-    height: 56px; padding: 0 14px;
-    background: #0d0d0c; color: #f4f2ec;
-  }
+  .controls { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 6px; margin-top: 14px; }
   .btn {
     display: grid; place-items: center; flex-shrink: 0;
-    width: 40px; height: 40px; border-radius: 8px; border: 0; background: transparent; color: inherit; cursor: pointer;
-    transition: background .15s ease, color .15s ease;
+    width: 42px; height: 42px; border-radius: 4px; border: 2px solid transparent; background: transparent; color: var(--ink); cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
   }
-  .btn:hover { background: rgba(255,255,255,.1); }
+  .btn:hover { border-color: var(--ink); background: var(--gold); }
   .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .btn svg { width: 22px; height: 22px; }
 
-  .time { font-size: 13px; font-variant-numeric: tabular-nums; color: #bdbab2; white-space: nowrap; padding: 0 6px; }
-  .time b { color: #f4f2ec; font-weight: 500; }
+  .time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding: 0 6px; }
+  .time b { color: var(--ink); font-weight: 600; }
 
-  .progress { position: relative; flex: 1; height: 28px; display: flex; align-items: center; min-width: 80px; }
-  .progress .rail { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); transition: height .12s ease; }
-  .progress .loaded { position: absolute; left: 0; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); width: 0; transition: height .12s ease; }
-  .progress .fill { position: absolute; left: 0; height: 4px; border-radius: 2px; background: var(--red); width: 0; transition: height .12s ease; }
-  .progress:hover .rail, .progress:hover .loaded, .progress:hover .fill, .progress:focus-within .rail, .progress:focus-within .loaded, .progress:focus-within .fill { height: 6px; }
+  /* Seek bar: red and blue checks fill the played part, a white track holds the rest. */
+  .progress { position: relative; flex: 1; height: 30px; display: flex; align-items: center; min-width: 80px; }
+  .progress .rail { position: absolute; left: 0; right: 0; height: 12px; background: var(--bg); border: 2px solid var(--ink); }
+  .progress .loaded { position: absolute; left: 0; height: 12px; width: 0; background: repeating-linear-gradient(45deg, rgba(20,20,19,.18) 0 4px, transparent 4px 8px); }
+  .progress .fill { position: absolute; left: 0; height: 12px; width: 0; background: var(--checker) 0 0 / 12px 12px; border-right: 2px solid var(--ink); box-sizing: border-box; }
   .progress input[type=range] {
     -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%;
     background: transparent; margin: 0; cursor: pointer;
   }
   .progress input[type=range]:focus { outline: none; }
-  .progress input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
-  .progress input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 28px; }
-  .progress input[type=range]::-moz-range-track { background: transparent; height: 28px; }
+  .progress input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .progress input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 30px; }
+  .progress input[type=range]::-moz-range-track { background: transparent; height: 30px; }
   .progress input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 12px; height: 12px; margin-top: 8px; border-radius: 0;
-    background: var(--gold); border: 0; opacity: 0; transition: opacity .12s ease;
+    -webkit-appearance: none; width: 18px; height: 18px; margin-top: 6px; border-radius: 0;
+    background: var(--gold); border: 2px solid var(--ink); opacity: 0; transition: opacity .12s ease;
   }
-  .progress input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 0; background: var(--gold); border: 0; opacity: 0; }
-  .progress:hover input[type=range]::-webkit-slider-thumb, .progress:focus-within input[type=range]::-webkit-slider-thumb { opacity: 1; }
+  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); opacity: 0; }
+  .progress:hover input[type=range]::-webkit-slider-thumb, .progress:focus-within input[type=range]::-webkit-slider-thumb,
+  .progress input[type=range]:active::-webkit-slider-thumb { opacity: 1; }
   .progress:hover input[type=range]::-moz-range-thumb, .progress:focus-within input[type=range]::-moz-range-thumb { opacity: 1; }
 
   .volume { display: flex; align-items: center; gap: 4px; }
   .volume input[type=range] {
-    -webkit-appearance: none; appearance: none; width: 0; opacity: 0; height: 28px; margin: 0;
+    -webkit-appearance: none; appearance: none; width: 0; opacity: 0; height: 30px; margin: 0;
     background: transparent; cursor: pointer; transition: width .2s ease, opacity .2s ease;
   }
-  .volume:hover input[type=range], .volume:focus-within input[type=range] { width: 84px; opacity: 1; }
-  .volume input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--gold), var(--gold)) 0 0 / var(--v, 100%) 100% no-repeat, rgba(255,255,255,.22); }
-  .volume input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
-  .volume input[type=range]::-moz-range-progress { height: 4px; background: var(--gold); border-radius: 2px; }
-  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 0; background: var(--gold); border: 0; }
-  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 0; background: var(--gold); border: 0; }
+  .volume:hover input[type=range], .volume:focus-within input[type=range] { width: 92px; opacity: 1; }
+  .volume input[type=range]::-webkit-slider-runnable-track {
+    height: 10px; border: 2px solid var(--ink); background: linear-gradient(var(--red), var(--red)) 0 0 / var(--v, 100%) 100% no-repeat, var(--bg);
+  }
+  .volume input[type=range]::-moz-range-track { height: 10px; border: 2px solid var(--ink); background: var(--bg); }
+  .volume input[type=range]::-moz-range-progress { height: 10px; background: var(--red); }
+  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); }
+  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 0; background: var(--gold); border: 2px solid var(--ink); }
   .volume input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
   .caption { font-size: 14px; color: var(--muted); margin: 0; text-align: center; max-width: 60ch; line-height: 1.6; }
@@ -180,12 +184,12 @@
 
   var ICON = {
     play:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>',
-    pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1.2"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.2"/></svg>',
-    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
-    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
-    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
-    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+    pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
+    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
   };
 
   var player = $('player'), notice = $('notice'), spin = $('spin');

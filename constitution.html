@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>e-Constitution · Dexocratia</title>
+<meta name="description" content="Read the Constitution of the Dexocratic Union, article by article.">
+<style>
+  :root {
+    color-scheme: light;
+    --red: #ff0033;
+    --blue: #0077ff;
+    --white: #ffffff;
+    --gold: #ffc870;
+    --ink: #141413;
+    --muted: #5b5b57;
+    --line: #e4e2dc;
+    --bg: #fbfaf7;
+    --panel: #ffffff;
+    --grad: linear-gradient(90deg, var(--red), var(--blue));
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .flag { height: 6px; background: var(--grad); }
+  header.top {
+    max-width: 880px; margin: 0 auto; padding: 28px 0 18px;
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px;
+  }
+  header.top a.home { color: var(--muted); text-decoration: none; font-size: 14px; }
+  header.top a.home:hover { color: var(--ink); }
+  h1 {
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0 0 6px; text-wrap: balance;
+  }
+  .lede { color: var(--muted); margin: 0; font-size: 15px; }
+  .motto {
+    margin: 14px 0 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  }
+  .motto span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .layout { max-width: 880px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: 1fr; padding-bottom: 60px; }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 260px 1fr; }
+    aside.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+  }
+  aside.toc, article.doc { min-width: 0; }
+
+  .search {
+    width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel); color: var(--ink);
+  }
+  .search:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .toc-list { list-style: none; padding: 0; margin: 14px 0 0; font-size: 14px; }
+  .toc-list details { border-bottom: 1px solid var(--line); }
+  .toc-list summary { cursor: pointer; padding: 9px 4px; font-weight: 600; }
+  .toc-list ul { list-style: none; margin: 0 0 10px; padding: 0 0 0 12px; }
+  .toc-list li a { display: block; padding: 4px 6px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: #f1efe9; }
+  .toc-list li a[aria-current="true"] { box-shadow: inset 3px 0 0 var(--red); }
+
+  .pdf-link { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--blue); }
+
+  .doc-section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px clamp(16px, 4vw, 32px); margin-bottom: 18px; }
+  .doc-section h2 { font-size: 20px; margin: 0 0 10px; text-wrap: balance; }
+  .doc-section p { margin: 0 0 12px; max-width: 68ch; }
+  .doc-section h3 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .clause { margin: 0 0 10px; padding-left: 2em; text-indent: -2em; max-width: 68ch; }
+  .clause b { font-variant-numeric: tabular-nums; }
+  .article { scroll-margin-top: 16px; }
+  .article-num { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .part-head { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 28px 4px 10px; font-weight: 700; }
+  .nav-btns { display: flex; gap: 10px; justify-content: space-between; margin-top: 8px; }
+  .nav-btns a { font-size: 14px; color: var(--blue); text-decoration: none; }
+  .nav-btns a:hover { text-decoration: underline; }
+  .empty { color: var(--muted); padding: 20px 0; }
+  .fallback { color: var(--muted); font-size: 14px; }
+  .fallback[hidden] { display: none; }
+  .copy { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 8px; }
+  .flag.bottom { margin-top: 10px; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ink: #f2f0ea; --muted: #a9a79f; --line: #34332f; --bg: #141413; --panel: #1d1d1b;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f2f0ea; --muted: #a9a79f; --line: #34332f; --bg: #141413; --panel: #1d1d1b;
+  }
+  .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: rgba(127,127,127,.12); }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+
+<header class="top">
+  <div>
+    <h1>The Constitution of the Dexocratic Union</h1>
+    <p class="lede">Constitutional Draft, 2026</p>
+    <p class="motto"><span>Equality is the law.</span></p>
+  </div>
+  <a class="home" href="index.html">← Back to Dexocratia</a>
+</header>
+
+<main class="layout">
+  <aside class="toc" aria-label="Constitution contents">
+    <input id="search" class="search" type="search" placeholder="Search articles" aria-label="Search articles">
+    <ol class="toc-list" id="toc"></ol>
+    <a class="pdf-link" href="assets/constitution.pdf" target="_blank" rel="noopener">Open the PDF version ↗</a>
+  </aside>
+
+  <article class="doc" id="doc" aria-live="polite">
+    <p class="fallback" id="fallback" hidden>
+      Could not load the reader text. <a href="assets/constitution.pdf" target="_blank" rel="noopener">Open the PDF instead</a>.
+    </p>
+    <div id="content"></div>
+  </article>
+</main>
+
+<div class="copy">© Federal Government Of The Dexocratic Union</div>
+<div class="flag bottom" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = null;
+  var content = document.getElementById("content");
+  var toc = document.getElementById("toc");
+  var search = document.getElementById("search");
+  var fallback = document.getElementById("fallback");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function romanOrder(p) { return p.number; }
+
+  function clauseNode(text) {
+    var m = /^(\d+)\.\s+(.*)$/.exec(text);
+    if (m) {
+      var p = el("p", "clause");
+      p.appendChild(el("b", "", m[1] + ". "));
+      p.appendChild(document.createTextNode(m[2]));
+      return p;
+    }
+    return el("p", "", text);
+  }
+
+  function articleNode(a) {
+    var sec = el("section", "doc-section article");
+    sec.id = "article-" + a.number;
+    sec.appendChild(el("div", "article-num", "Article " + a.number));
+    sec.appendChild(el("h2", "", a.title));
+    a.body.forEach(function (t) { sec.appendChild(clauseNode(t)); });
+    return sec;
+  }
+
+  function partsList() { return DATA.parts.map(romanOrder); }
+
+  function renderAll(filter) {
+    content.textContent = "";
+    var q = (filter || "").trim().toLowerCase();
+    var shown = 0;
+
+    if (!q) {
+      var pre = el("section", "doc-section");
+      pre.id = "preamble";
+      pre.appendChild(el("h2", "", "Preamble"));
+      DATA.preamble.forEach(function (t) { pre.appendChild(el("p", "", t)); });
+      content.appendChild(pre);
+    }
+
+    var currentPart = null;
+    DATA.articles.forEach(function (a) {
+      var text = (a.title + " " + a.body.join(" ")).toLowerCase();
+      if (q && text.indexOf(q) === -1) return;
+      if (!q && a.part !== currentPart) {
+        var ph = DATA.parts.filter(function (p) { return p.number === a.part; })[0];
+        if (ph) content.appendChild(el("h3", "part-head", "Part " + ph.number + " · " + ph.title));
+        currentPart = a.part;
+      }
+      content.appendChild(articleNode(a));
+      shown++;
+    });
+
+    if (q && shown === 0) content.appendChild(el("p", "empty", "No article matches that search."));
+
+    if (!q && DATA.closing && DATA.closing.length) {
+      var close = el("section", "doc-section");
+      close.id = "closing";
+      close.appendChild(el("h2", "", "Final Declaration"));
+      DATA.closing.forEach(function (t) { close.appendChild(el("p", "", t)); });
+      content.appendChild(close);
+    }
+  }
+
+  function renderToc() {
+    toc.textContent = "";
+    var li = el("li");
+    var a0 = el("a", "", "Preamble");
+    a0.href = "#preamble";
+    li.appendChild(a0);
+    toc.appendChild(li);
+
+    DATA.parts.forEach(function (p) {
+      var det = document.createElement("details");
+      det.open = p.number === "I";
+      det.appendChild(el("summary", "", "Part " + p.number + " · " + p.title));
+      var ul = el("ul");
+      DATA.articles.filter(function (a) { return a.part === p.number; }).forEach(function (a) {
+        var it = el("li");
+        var link = el("a", "", "Article " + a.number + " · " + a.title);
+        link.href = "#article-" + a.number;
+        it.appendChild(link);
+        ul.appendChild(it);
+      });
+      det.appendChild(ul);
+      var holder = el("li");
+      holder.appendChild(det);
+      toc.appendChild(holder);
+    });
+  }
+
+  function init(data) {
+    DATA = data;
+    renderToc();
+    renderAll("");
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView();
+    }
+  }
+
+  search.addEventListener("input", function () { if (DATA) renderAll(search.value); });
+
+  fetch("assets/constitution.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(init)
+    .catch(function () { fallback.hidden = false; });
+})();
+</script>
+</body>
+</html>

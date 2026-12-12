@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="disc"><circle cx="256" cy="256" r="214"/></clipPath>
+    <radialGradient id="shine" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="232" fill="#141413"/>
+  <circle cx="256" cy="256" r="222" fill="#ffc870"/>
+  <circle cx="256" cy="256" r="210" fill="#141413"/>
+  <g clip-path="url(#disc)">
+    <g transform="translate(0 0)"><rect x="0.0" y="0.0" width="85.3" height="85.3" fill="#ff0033"/><rect x="0.0" y="85.3" width="85.3" height="85.3" fill="#0077ff"/><rect x="0.0" y="170.7" width="85.3" height="85.3" fill="#ffffff"/><rect x="0.0" y="256.0" width="85.3" height="85.3" fill="#ff0033"/><rect x="0.0" y="341.3" width="85.3" height="85.3" fill="#0077ff"/><rect x="0.0" y="426.7" width="85.3" height="85.3" fill="#ffffff"/><rect x="85.3" y="0.0" width="85.3" height="85.3" fill="#ffffff"/><rect x="85.3" y="85.3" width="85.3" height="85.3" fill="#ff0033"/><rect x="85.3" y="170.7" width="85.3" height="85.3" fill="#0077ff"/><rect x="85.3" y="256.0" width="85.3" height="85.3" fill="#ffffff"/><rect x="85.3" y="341.3" width="85.3" height="85.3" fill="#ff0033"/><rect x="85.3" y="426.7" width="85.3" height="85.3" fill="#0077ff"/><rect x="170.7" y="0.0" width="85.3" height="85.3" fill="#0077ff"/><rect x="170.7" y="85.3" width="85.3" height="85.3" fill="#ffffff"/><rect x="170.7" y="170.7" width="85.3" height="85.3" fill="#ff0033"/><rect x="170.7" y="256.0" width="85.3" height="85.3" fill="#0077ff"/><rect x="170.7" y="341.3" width="85.3" height="85.3" fill="#ffffff"/><rect x="170.7" y="426.7" width="85.3" height="85.3" fill="#ff0033"/><rect x="256.0" y="0.0" width="85.3" height="85.3" fill="#ff0033"/><rect x="256.0" y="85.3" width="85.3" height="85.3" fill="#0077ff"/><rect x="256.0" y="170.7" width="85.3" height="85.3" fill="#ffffff"/><rect x="256.0" y="256.0" width="85.3" height="85.3" fill="#ff0033"/><rect x="256.0" y="341.3" width="85.3" height="85.3" fill="#0077ff"/><rect x="256.0" y="426.7" width="85.3" height="85.3" fill="#ffffff"/><rect x="341.3" y="0.0" width="85.3" height="85.3" fill="#ffffff"/><rect x="341.3" y="85.3" width="85.3" height="85.3" fill="#ff0033"/><rect x="341.3" y="170.7" width="85.3" height="85.3" fill="#0077ff"/><rect x="341.3" y="256.0" width="85.3" height="85.3" fill="#ffffff"/><rect x="341.3" y="341.3" width="85.3" height="85.3" fill="#ff0033"/><rect x="341.3" y="426.7" width="85.3" height="85.3" fill="#0077ff"/><rect x="426.7" y="0.0" width="85.3" height="85.3" fill="#0077ff"/><rect x="426.7" y="85.3" width="85.3" height="85.3" fill="#ffffff"/><rect x="426.7" y="170.7" width="85.3" height="85.3" fill="#ff0033"/><rect x="426.7" y="256.0" width="85.3" height="85.3" fill="#0077ff"/><rect x="426.7" y="341.3" width="85.3" height="85.3" fill="#ffffff"/><rect x="426.7" y="426.7" width="85.3" height="85.3" fill="#ff0033"/></g>
+    <circle cx="256" cy="256" r="214" fill="url(#shine)"/>
+  </g>
+  <circle cx="256" cy="256" r="150" fill="#ffffff" stroke="#141413" stroke-width="10"/>
+  <polygon points="256.0,146.0 285.1,223.9 368.2,227.5 303.1,279.3 325.4,359.5 256.0,313.6 186.6,359.5 208.9,279.3 143.8,227.5 226.9,223.9" fill="#ffc870" stroke="#141413" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="132.0,104.0 143.4,134.4 175.7,135.8 150.4,156.0 159.0,187.2 132.0,169.3 105.0,187.2 113.6,156.0 88.3,135.8 120.6,134.4" fill="#ff0033" stroke="#141413" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="380.0,326.0 391.4,356.4 423.7,357.8 398.4,378.0 407.0,409.2 380.0,391.3 353.0,409.2 361.6,378.0 336.3,357.8 368.6,356.4" fill="#0077ff" stroke="#141413" stroke-width="8" stroke-linejoin="round"/>
+</svg>

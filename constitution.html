@@ -16,8 +16,9 @@
     --ink: #141413;
     --muted: #5b5b57;
     --line: #e4e2dc;
-    --bg: #fbfaf7;
+    --bg: #ffffff;
     --panel: #ffffff;
+    --checker: conic-gradient(#141413 25%, #ffffff 0 50%, #141413 0 75%, #ffffff 0) 0 0 / 16px 16px;
     --grad: linear-gradient(90deg, var(--red), var(--blue));
   }
   * { box-sizing: border-box; }
@@ -30,6 +31,7 @@
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .flag { height: 6px; background: var(--grad); }
+  .checker { height: 12px; background: var(--checker); border-bottom: 2px solid var(--ink); }
   header.top {
     max-width: 880px; margin: 0 auto; padding: 28px 0 18px;
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px;
@@ -63,7 +65,7 @@
   .toc-list summary { cursor: pointer; padding: 9px 4px; font-weight: 600; }
   .toc-list ul { list-style: none; margin: 0 0 10px; padding: 0 0 0 12px; }
   .toc-list li a { display: block; padding: 4px 6px; border-radius: 6px; color: var(--ink); text-decoration: none; }
-  .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: #f1efe9; }
+  .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: #f4f4f2; }
   .toc-list li a[aria-current="true"] { box-shadow: inset 3px 0 0 var(--red); }
 
   .pdf-link { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--blue); }
@@ -86,17 +88,6 @@
   .copy { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 8px; }
   .flag.bottom { margin-top: 10px; }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --ink: #f2f0ea; --muted: #a9a79f; --line: #34332f; --bg: #141413; --panel: #1d1d1b;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --ink: #f2f0ea; --muted: #a9a79f; --line: #34332f; --bg: #141413; --panel: #1d1d1b;
-  }
-  .toc-list li a:hover, .toc-list li a[aria-current="true"] { background: rgba(127,127,127,.12); }
 </style>
 </head>
 <body>
@@ -110,6 +101,8 @@
   </div>
   <a class="home" href="index.html">← Back to Dexocratia</a>
 </header>
+
+<div class="checker" aria-hidden="true"></div>
 
 <main class="layout">
   <aside class="toc" aria-label="Constitution contents">

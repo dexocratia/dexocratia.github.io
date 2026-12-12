@@ -161,9 +161,10 @@
     display: none; position: absolute; z-index: 3;
     left: 12px; right: 12px; bottom: 82px;
     max-height: calc(100% - 100px); overflow: auto;
-    padding: 16px; border: 1px solid #e5e3dc; border-radius: 14px;
-    background: #f8f7f3; color: #141413; gap: 12px;
-    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    padding: 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px;
+    background: rgba(22,22,22,.84); color: var(--text); gap: 13px;
+    -webkit-backdrop-filter: blur(22px) saturate(115%); backdrop-filter: blur(22px) saturate(115%);
+    box-shadow: 0 10px 32px rgba(0,0,0,.38);
   }
   .subtitle-panel.open { display: grid; }
   .embed-only .subtitle-panel { left: 10px; right: 10px; bottom: 78px; }
@@ -171,23 +172,40 @@
     .subtitle-panel { left: 8px; right: 8px; bottom: 74px; padding: 12px; max-height: calc(100% - 88px); }
     .subtitle-row { gap: 7px; }
   }
-  .subtitle-heading { font: 700 16px "Space Grotesk", Inter, sans-serif; }
+  .subtitle-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .subtitle-heading { font: 700 15px "Space Grotesk", Inter, sans-serif; letter-spacing: .01em; }
   .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .subtitle-panel input[type=file] { max-width: 100%; font: inherit; font-size: 13px; }
-  .subtitle-panel input[type=search] {
-    flex: 1; min-width: 160px; min-height: 40px; padding: 8px 11px;
-    border: 1px solid #d3d0c8; border-radius: 8px; background: #fff; color: #141413; font: inherit;
+  .subtitle-panel label { color: var(--text-muted); font-size: 12px; font-weight: 600; }
+  .subtitle-panel input[type=file] { max-width: 100%; color: var(--text-muted); font: inherit; font-size: 12px; }
+  .subtitle-panel input[type=file]::file-selector-button {
+    margin-right: 9px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 8px; background: rgba(255,255,255,.1); color: var(--text);
+    font: inherit; cursor: pointer;
   }
-  .subtitle-status { color: #5c5c58; font-size: 13px; line-height: 1.5; }
+  .subtitle-panel input[type=search] {
+    flex: 1; min-width: 160px; min-height: 40px; padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.16); border-radius: 9px;
+    background: rgba(255,255,255,.09); color: var(--text); font: inherit;
+  }
+  .subtitle-panel input[type=search]::placeholder { color: #aaa9a3; }
+  .subtitle-status { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
   .subtitle-results { display: grid; gap: 6px; max-height: 220px; overflow: auto; }
   .subtitle-result {
-    display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 9px 10px;
-    border: 0; border-radius: 8px; background: #eeece6; color: #141413; text-align: left; cursor: pointer;
+    display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 10px 11px;
+    border: 1px solid transparent; border-radius: 9px;
+    background: rgba(255,255,255,.08); color: var(--text); text-align: left; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
   }
-  .subtitle-result:hover { background: #e5e2d9; }
-  .subtitle-result time { flex: 0 0 auto; color: #565650; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .subtitle-result:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.12); }
+  .subtitle-result time { flex: 0 0 auto; color: #c2c0b9; font-size: 12px; font-variant-numeric: tabular-nums; }
   .subtitle-result span { min-width: 0; font-size: 13px; line-height: 1.4; white-space: pre-wrap; }
-  .subtitle-panel button:focus-visible, .subtitle-panel input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .subtitle-panel button:focus-visible, .subtitle-panel input:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+  .subtitle-icon-btn {
+    display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px;
+    border: 0; border-radius: 9px; background: rgba(255,255,255,.09); color: var(--text); cursor: pointer;
+  }
+  .subtitle-icon-btn:hover { background: rgba(255,255,255,.16); }
+  .subtitle-icon-btn svg { width: 18px; height: 18px; }
   @media (max-width: 520px) {
     .controls { gap: 2px; padding-inline: 6px; }
     .controls .btn { width: 34px; height: 38px; }
@@ -225,13 +243,18 @@
           <button class="btn" id="mute" type="button" aria-label="Mute"></button>
           <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
         </div>
-        <button class="btn" id="captions" type="button" aria-label="Subtitles" aria-expanded="false" title="Subtitles">CC</button>
+        <button class="btn" id="captions" type="button" aria-label="Subtitles" aria-expanded="false" title="Subtitles"></button>
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
     </div>
 
     <section class="subtitle-panel" id="subtitlePanel" aria-label="Subtitle tools">
-      <div class="subtitle-heading">DexPlayer subtitle tools</div>
+      <div class="subtitle-panel-header">
+        <div class="subtitle-heading">Subtitles</div>
+        <button class="subtitle-icon-btn" id="closeSubtitles" type="button" aria-label="Close subtitles panel" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
       <div class="subtitle-row">
         <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
         <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
@@ -255,6 +278,7 @@
   var ICON = {
     play:   '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 4.5L18.5 12L5.5 19.5Z"/></svg>',
     pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
+    captions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h2M14 10h3M14 14h3"/></svg>',
     replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
     volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
     muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
@@ -266,7 +290,8 @@
   var hit = $('hit'), big = $('big'), playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
   var seek = $('seek'), vol = $('vol'), fill = $('fill'), loaded = $('loaded'), timeEl = $('time');
   var dragging = false;
-  var captionsBtn = $('captions'), subtitlePanel = $('subtitlePanel');
+  var captionsBtn = $('captions'), subtitlePanel = $('subtitlePanel'), closeSubtitlesBtn = $('closeSubtitles');
+  captionsBtn.innerHTML = ICON.captions;
   var subtitleFile = $('subtitleFile'), subtitleSearch = $('subtitleSearch');
   var subtitleStatus = $('subtitleStatus'), subtitleResults = $('subtitleResults');
   var subtitleEngine = null, subtitleText = '', activeTrack = null;
@@ -382,10 +407,17 @@
     });
   }
 
-  captionsBtn.addEventListener('click', function () {
-    var open = subtitlePanel.classList.toggle('open');
+  function setSubtitlePanel(open) {
+    subtitlePanel.classList.toggle('open', open);
     captionsBtn.setAttribute('aria-expanded', String(open));
     if (open) subtitleFile.focus();
+    else captionsBtn.focus();
+  }
+  captionsBtn.addEventListener('click', function () {
+    setSubtitlePanel(!subtitlePanel.classList.contains('open'));
+  });
+  closeSubtitlesBtn.addEventListener('click', function () {
+    setSubtitlePanel(false);
   });
 
   subtitleFile.addEventListener('change', async function () {

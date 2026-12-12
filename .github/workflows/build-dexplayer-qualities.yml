@@ -29,7 +29,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          read -r SOURCE_WIDTH SOURCE_HEIGHT < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=' ' video.mp4)
+          DIMENSIONS=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x video.mp4)
+          IFS='x' read -r SOURCE_WIDTH SOURCE_HEIGHT <<< "$DIMENSIONS"
           if [[ -z "${SOURCE_HEIGHT:-}" || "$SOURCE_HEIGHT" -lt 2 ]]; then
             echo "Could not detect source video dimensions."
             exit 1

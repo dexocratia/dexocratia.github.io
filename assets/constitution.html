@@ -4,29 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>e-Constitution · Dexocratia</title>
+<title>Constitution of the Dexocratic Union</title>
+<meta name="claude:search" content="Reader for the Constitution of the Dexocratic Union: article-by-article text with search, and a page-by-page view of the official PDF. Flag-inspired, light theme.">
 <meta name="description" content="Read the Constitution of the Dexocratic Union, article by article.">
 <style>
   :root {
     color-scheme: light;
-    --red: #ff0033;
-    --blue: #0077ff;
-    --white: #ffffff;
-    --gold: #ffc870;
-    --ink: #141413;
-    --muted: #5b5b57;
-    --line: #e4e2dc;
-    --bg: #ffffff;
-    --panel: #ffffff;
-    --checker: conic-gradient(#141413 25%, #ffffff 0 50%, #141413 0 75%, #ffffff 0) 0 0 / 16px 16px;
+    --red: #c00c24;
+    --blue: #183090;
+    --white: #f8f8f0;
+    --gold: #c09c24;
+    --ink: #181818;
+    --muted: #5d5a50;
+    --line: #e0d9c4;
+    --bg: #f8f8f0;
+    --panel: #fdfdf7;
+    --checker: conic-gradient(var(--red) 25%, var(--bg) 0 50%, var(--blue) 0 75%, var(--bg) 0) 0 0 / 14px 14px;
     --grad: linear-gradient(90deg, var(--red), var(--blue));
+    --serif: "Liberation Serif", "Times New Roman", Times, Georgia, serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font: 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 17px/1.65 var(--serif);
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
@@ -39,14 +41,15 @@
   header.top a.home { color: var(--muted); text-decoration: none; font-size: 14px; }
   header.top a.home:hover { color: var(--ink); }
   h1 {
-    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    font-family: var(--serif);
     font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0 0 6px; text-wrap: balance;
   }
   .lede { color: var(--muted); margin: 0; font-size: 15px; }
   .motto {
-    margin: 14px 0 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    display: inline-block; margin: 14px 0 0; padding: 6px 14px; border: 2px solid var(--red); border-radius: 4px;
+    font-size: 15px; letter-spacing: .02em; font-weight: 700; color: var(--red); background: var(--panel);
   }
-  .motto span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .motto span { color: var(--red); }
 
   .layout { max-width: 880px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: 1fr; padding-bottom: 60px; }
   @media (min-width: 900px) {
@@ -71,14 +74,14 @@
   .pdf-link { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--blue); }
 
   .doc-section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px clamp(16px, 4vw, 32px); margin-bottom: 18px; }
-  .doc-section h2 { font-size: 20px; margin: 0 0 10px; text-wrap: balance; }
+  .doc-section h2 { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--blue); margin: 0 0 10px; text-wrap: balance; }
   .doc-section p { margin: 0 0 12px; max-width: 68ch; }
   .doc-section h3 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
   .clause { margin: 0 0 10px; padding-left: 2em; text-indent: -2em; max-width: 68ch; }
   .clause b { font-variant-numeric: tabular-nums; }
   .article { scroll-margin-top: 16px; }
-  .article-num { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-  .part-head { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 28px 4px 10px; font-weight: 700; }
+  .article-num { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 0.18em; text-transform: uppercase; }
+  .part-head { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin: 28px 4px 10px; font-weight: 700; }
   .nav-btns { display: flex; gap: 10px; justify-content: space-between; margin-top: 8px; }
   .nav-btns a { font-size: 14px; color: var(--blue); text-decoration: none; }
   .nav-btns a:hover { text-decoration: underline; }
@@ -87,12 +90,20 @@
   .fallback[hidden] { display: none; }
   .copy { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 8px; }
   .flag.bottom { margin-top: 10px; }
+  body.pdf-mode .layout { grid-template-columns: 1fr; max-width: 880px; }
+  body.pdf-mode aside.toc { display: none; }
+  .pdf-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .pdf-nav .tool { font: inherit; font-size: 14px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .pdf-nav .tool:hover:not(:disabled) { background: var(--ink); color: var(--panel); }
+  .pdf-nav .tool:disabled { opacity: .35; cursor: default; }
+  .pdf-nav .pageno { width: 4.5em; font: inherit; font-size: 14px; text-align: center; padding: 5px 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--panel); }
+  .pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 22px; background: #f3f2ee; border-radius: 16px; padding: 18px 12px; }
+  .pdf-pages img { width: min(100%, 860px); height: auto; display: block; background: #fff; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.08); scroll-margin-top: 12px; }
   .view-switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 0 0 18px; }
   .view-switch button { font: inherit; font-size: 14px; border: 0; background: var(--panel); color: var(--ink); padding: 8px 18px; cursor: pointer; }
   .view-switch button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
   .view-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  .pdf-frame { width: 100%; height: 78vh; min-height: 480px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-  .pdf-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+    .pdf-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
   .pdf-note a { color: var(--blue); }
   [hidden] { display: none !important; }
 
@@ -129,8 +140,13 @@
       <div id="content"></div>
     </div>
     <div id="pdf-pane" hidden>
-      <iframe class="pdf-frame" id="pdf-frame" title="The Constitution of the Dexocratic Union (viewer)" data-src="pdf-viewer.html"></iframe>
-      <p class="pdf-note">Having trouble with the viewer? <a href="pdf-viewer.html">Open it full screen</a>, or <a href="constitution.pdf" target="_blank" rel="noopener">download the PDF</a>.</p>
+      <div class="pdf-nav">
+        <button type="button" class="tool" id="pg-prev">‹ Prev</button>
+        <span class="counter">Page <input class="pageno" id="pg-input" type="number" min="1" max="27" inputmode="numeric" aria-label="Go to page"> of 27</span>
+        <button type="button" class="tool" id="pg-next">Next ›</button>
+      </div>
+      <div class="pdf-pages" id="pdf-pages"></div>
+      <p class="pdf-note">Full PDF: <a href="constitution.pdf" target="_blank" rel="noopener">download or print it</a>.</p>
     </div>
   </article>
 </main>
@@ -258,25 +274,994 @@
   var btnPdf = document.getElementById("btn-pdf");
   var readerPane = document.getElementById("reader-pane");
   var pdfPane = document.getElementById("pdf-pane");
-  var pdfFrame = document.getElementById("pdf-frame");
+  var pagesBox = document.getElementById("pdf-pages");
+  var pgInput = document.getElementById("pg-input");
+  var pgPrev = document.getElementById("pg-prev");
+  var pgNext = document.getElementById("pg-next");
+  var PDF_TOTAL = 27, pagesBuilt = false, pgCurrent = 1;
 
   function showView(view) {
     var pdf = view === "pdf";
+    document.body.classList.toggle("pdf-mode", pdf);
     readerPane.hidden = pdf;
     pdfPane.hidden = !pdf;
     btnReader.setAttribute("aria-pressed", String(!pdf));
     btnPdf.setAttribute("aria-pressed", String(pdf));
-    if (pdf && !pdfFrame.getAttribute("src")) pdfFrame.setAttribute("src", pdfFrame.getAttribute("data-src"));
+    if (pdf) buildPages();
     try { localStorage.setItem("constitution-view", view); } catch (e) {}
   }
+
+  function buildPages() {
+    if (pagesBuilt) return;
+    pagesBuilt = true;
+    for (var n = 1; n <= PDF_TOTAL; n++) {
+      var img = document.createElement("img");
+      img.id = "pdf-page-" + n;
+      img.alt = "Page " + n + " of the Constitution of the Dexocratic Union";
+      img.loading = n <= 2 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.width = 1500; img.height = 2123;
+      img.src = "pages/page-" + n + ".jpg";
+      pagesBox.appendChild(img);
+    }
+  }
+  function goPage(n) {
+    n = Math.max(1, Math.min(PDF_TOTAL, n | 0));
+    pgCurrent = n;
+    pgInput.value = String(n);
+    pgPrev.disabled = n <= 1;
+    pgNext.disabled = n >= PDF_TOTAL;
+    var target = document.getElementById("pdf-page-" + n);
+    if (target) target.scrollIntoView({ block: "start" });
+  }
+  pgPrev.addEventListener("click", function () { goPage(pgCurrent - 1); });
+  pgNext.addEventListener("click", function () { goPage(pgCurrent + 1); });
+  pgInput.addEventListener("change", function () {
+    var v = parseInt(pgInput.value, 10);
+    if (isNaN(v)) { pgInput.value = String(pgCurrent); return; }
+    goPage(v);
+  });
+  pgInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); pgInput.blur(); } });
+  pgPrev.disabled = true;
+  pgInput.value = "1";
   btnReader.addEventListener("click", function () { showView("reader"); });
   btnPdf.addEventListener("click", function () { showView("pdf"); });
   try { if (localStorage.getItem("constitution-view") === "pdf") showView("pdf"); } catch (e) {}
 
-  fetch("constitution.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(init)
-    .catch(function () { fallback.hidden = false; });
+  init({
+ "title": "The Constitution of the Dexocratic Union",
+ "subtitle": "Constitutional Draft — 2026",
+ "motto": "Equality is the law.",
+ "preamble": [
+  "We, the people of the Dexocratic Union, united by our commitment to equality, liberty, justice, democracy and fraternity;",
+  "Recognising that sovereignty belongs exclusively to the people;",
+  "Affirming that every individual is born equal in dignity and rights, regardless of caste, religion, belief, sex, gender, language, ethnicity, origin, economic status or political opinion;",
+  "Determined to establish a democratic republic founded upon constitutional supremacy, institutional independence, secular governance and social responsibility;",
+  "Rejecting authoritarianism, discrimination, hereditary political privilege, caste hierarchy and the concentration of unrestricted power;",
+  "Committed to providing universal access to education, healthcare, public services and equal economic opportunities;",
+  "Resolved to protect individual liberty while maintaining public order through lawful and accountable institutions;",
+  "Do hereby establish and adopt this Constitution as the supreme and binding law of the Dexocratic Union."
+ ],
+ "parts": [
+  {
+   "number": "I",
+   "title": "The Union And Its Foundations"
+  },
+  {
+   "number": "II",
+   "title": "National Symbols And Identity"
+  },
+  {
+   "number": "III",
+   "title": "Fundamental Rights"
+  },
+  {
+   "number": "IV",
+   "title": "Duties Of Citizens"
+  },
+  {
+   "number": "V",
+   "title": "Federal Government"
+  },
+  {
+   "number": "VI",
+   "title": "The Executive"
+  },
+  {
+   "number": "VII",
+   "title": "The Judiciary"
+  },
+  {
+   "number": "VIII",
+   "title": "Independent Constitutional Institutions"
+  },
+  {
+   "number": "IX",
+   "title": "Economy And Public Welfare"
+  },
+  {
+   "number": "X",
+   "title": "Direct Democracy And Referendums"
+  },
+  {
+   "number": "XI",
+   "title": "Emergency Governance"
+  },
+  {
+   "number": "XII",
+   "title": "National Security And Defence"
+  },
+  {
+   "number": "XIII",
+   "title": "Territorial And Administrative Governance"
+  },
+  {
+   "number": "XIV",
+   "title": "Environment And Future Generations"
+  },
+  {
+   "number": "XV",
+   "title": "Public Accountability"
+  },
+  {
+   "number": "XVI",
+   "title": "Constitutional Amendments"
+  },
+  {
+   "number": "XVII",
+   "title": "Interpretation And Legal Continuity"
+  },
+  {
+   "number": "XVIII",
+   "title": "Final Provisions"
+  }
+ ],
+ "articles": [
+  {
+   "number": 1,
+   "title": "Name and Nature of the State",
+   "part": "I",
+   "body": [
+    "1. The constitutional name of the country shall be the Dexocratic Union.",
+    "2. Dexocratia shall be the common name of the Union.",
+    "3. The Union shall be a sovereign, democratic, secular, constitutional and social republic.",
+    "4. The Union shall be governed exclusively according to this Constitution.",
+    "5. No individual, organisation, political party or public institution shall possess authority superior to this Constitution.",
+    "6. The Union shall not be governed as a hereditary monarchy, personal dictatorship or unrestricted one-person regime."
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Sovereignty",
+   "part": "I",
+   "body": [
+    "1. All sovereign authority originates from the people.",
+    "2. Government institutions exercise authority only through constitutional delegation.",
+    "3. No government shall claim ownership of the country or its population.",
+    "4. The people shall possess the right to elect, replace and hold their representatives accountable through constitutional processes.",
+    "5. The military, civil service and other public institutions shall remain subordinate to constitutional civilian authority."
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Constitutional Supremacy",
+   "part": "I",
+   "body": [
+    "1. This Constitution shall be the highest law of the Union.",
+    "2. Any law, executive order, institutional decision or government action contradicting this Constitution shall be subject to judicial review.",
+    "3. All public officials shall swear allegiance to the Constitution rather than to an individual leader or political organisation.",
+    "4. Constitutional rights shall not be suspended merely because a government considers them inconvenient."
+   ]
+  },
+  {
+   "number": 4,
+   "title": "National Capital",
+   "part": "I",
+   "body": [
+    "1. The constitutional capital of the Union shall be Nāmestan.",
+    "2. The principal institutions of the federal government shall operate from Nāmestan.",
+    "3. The relocation of the capital shall require a constitutional amendment.",
+    "4. No temporary government shall permanently relocate the capital through executive order alone."
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Territorial Integrity",
+   "part": "I",
+   "body": [
+    "1. The territory of the Union shall remain indivisible except through constitutional procedures.",
+    "2. No public authority shall surrender national territory without constitutional authorisation.",
+    "3. Territorial disputes shall be resolved through lawful and peaceful procedures.",
+    "4. Flüfferland shall retain its designated restricted-status arrangements under applicable law, subject to constitutional protections, judicial oversight and periodic review.",
+    "5. Restrictions affecting residents shall not eliminate their fundamental rights."
+   ]
+  },
+  {
+   "number": 6,
+   "title": "National Flag",
+   "part": "II",
+   "body": [
+    "1. The national flag shall consist of a red, blue and white checkerboard design.",
+    "2. A gold-coloured star shall occupy the centre.",
+    "3. A smaller red star shall appear in the upper-left region.",
+    "4. A smaller blue star shall appear in the upper-right region.",
+    "5. The flag shall represent unity, equality, diversity and the collective sovereignty of the people.",
+    "6. No government may alter the official design without lawful authorisation."
+   ]
+  },
+  {
+   "number": 7,
+   "title": "National Motto",
+   "part": "II",
+   "body": [
+    "The official national motto shall be:",
+    "EQUALITY IS THE LAW.",
+    "It shall represent the constitutional commitment to equal citizenship, equal protection and freedom from discrimination."
+   ]
+  },
+  {
+   "number": 8,
+   "title": "National Currency",
+   "part": "II",
+   "body": [
+    "1. The official currency shall be the Indian Rupee (INR).",
+    "2. The currency shall be administered by the constitutionally established monetary authority.",
+    "3. The currency symbol shall be written as INR in official constitutional and government documentation.",
+    "4. Monetary policy shall be conducted independently of arbitrary political interference, subject to statutory accountability."
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Languages and Scripts",
+   "part": "II",
+   "body": [
+    "1. The Union shall respect linguistic diversity.",
+    "2. No citizen shall be discriminated against because of their language or script.",
+    "3. Feasant shall use the officially standardised Malayalam script.",
+    "4. Phexant shall use the officially standardised Latin alphabet, A–Z, without additional accent marks.",
+    "5. Language standardisation shall follow the Zigzt Standardizations Act, 2026, and its valid amendments.",
+    "6. The government shall promote accessible public communication and may provide translations where necessary.",
+    "7. No language shall be imposed upon citizens as a condition of equal citizenship."
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Equality Before the Law",
+   "part": "III",
+   "body": [
+    "1. Every citizen shall be equal before the law.",
+    "2. All individuals shall receive equal legal protection.",
+    "3. No person shall receive superior legal privileges solely because of political position, wealth, ancestry, caste, religion or social standing.",
+    "4. Public institutions shall actively prevent discriminatory treatment."
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Freedom of Expression",
+   "part": "III",
+   "body": [
+    "1. Every individual shall have the right to express opinions freely.",
+    "2. Freedom of speech shall include criticism of government, political parties, public officials and constitutional institutions.",
+    "3. Citizens shall have the right to publish, receive and distribute information.",
+    "4. Peaceful political disagreement shall not constitute a criminal offence.",
+    "5. Restrictions shall be permitted only through clearly defined laws protecting legitimate public interests and constitutional rights."
+   ]
+  },
+  {
+   "number": 12,
+   "title": "Freedom of Religion and Conscience",
+   "part": "III",
+   "body": [
+    "1. Every individual shall have freedom of religion, belief, non-belief and conscience.",
+    "2. Citizens may practise, change, reject or abstain from religion.",
+    "3. The State shall not establish an official religion.",
+    "4. No citizen shall be compelled to participate in religious activities.",
+    "5. Religious institutions shall remain subject to ordinary law.",
+    "6. Religious identity shall not determine citizenship, political eligibility or access to public services."
+   ]
+  },
+  {
+   "number": 13,
+   "title": "Freedom of Association",
+   "part": "III",
+   "body": [
+    "1. Citizens shall have the right to form associations, organisations, unions and political parties.",
+    "2. Peaceful demonstrations and public gatherings shall be protected.",
+    "3. Political organisations shall operate under democratic and constitutional principles.",
+    "4. No organisation shall possess immunity from ordinary law."
+   ]
+  },
+  {
+   "number": 14,
+   "title": "Right to Privacy",
+   "part": "III",
+   "body": [
+    "1. Every individual shall have a right to personal privacy.",
+    "2. Private communications and personal information shall receive legal protection.",
+    "3. Surveillance shall require lawful authority and appropriate oversight.",
+    "4. Unlawful collection, disclosure or misuse of personal information shall be subject to legal remedies."
+   ]
+  },
+  {
+   "number": 15,
+   "title": "Right to Education",
+   "part": "III",
+   "body": [
+    "1. Every child shall have access to free and compulsory foundational education.",
+    "2. The government shall progressively ensure affordable access to higher education.",
+    "3. Educational institutions shall not discriminate on protected grounds.",
+    "4. Public education shall promote scientific reasoning, constitutional values, critical thinking and civic responsibility.",
+    "5. Academic freedom shall be protected."
+   ]
+  },
+  {
+   "number": 16,
+   "title": "Right to Healthcare",
+   "part": "III",
+   "body": [
+    "1. Every citizen shall have access to essential healthcare.",
+    "2. The Union shall establish and maintain a universal healthcare framework.",
+    "3. Essential public healthcare shall not be denied because of poverty.",
+    "4. Public health institutions shall operate under professional and legal standards.",
+    "5. The government shall promote preventive healthcare and public health education."
+   ]
+  },
+  {
+   "number": 17,
+   "title": "Protection Against Caste Discrimination",
+   "part": "III",
+   "body": [
+    "1. Caste shall have no constitutional authority.",
+    "2. Discrimination based on caste shall be prohibited.",
+    "3. Untouchability and caste-based exclusion shall be unlawful.",
+    "4. Public institutions shall work towards eliminating inherited social hierarchies.",
+    "5. Equal opportunities and lawful affirmative measures may be implemented to address historical disadvantage.",
+    "6. No individual shall be required to disclose or justify their caste to establish equal citizenship."
+   ]
+  },
+  {
+   "number": 18,
+   "title": "Gender Equality",
+   "part": "III",
+   "body": [
+    "1. All genders shall enjoy equal legal status.",
+    "2. Equal opportunities shall be guaranteed in education, employment and public participation.",
+    "3. Discrimination based on sex or gender shall be prohibited.",
+    "4. Equal protection under criminal and civil law shall apply to everyone."
+   ]
+  },
+  {
+   "number": 19,
+   "title": "Right to Due Process",
+   "part": "III",
+   "body": [
+    "1. No person shall be deprived of liberty except according to law.",
+    "2. Every accused individual shall be presumed innocent until proven guilty.",
+    "3. Every person shall have access to an independent court.",
+    "4. No person shall be subjected to arbitrary punishment.",
+    "5. Retroactive criminal punishment shall be prohibited.",
+    "6. Every person shall have the right to legal representation and a fair hearing."
+   ]
+  },
+  {
+   "number": 20,
+   "title": "Right to Information",
+   "part": "III",
+   "body": [
+    "1. Citizens shall have the right to access public records.",
+    "2. Government expenditure shall be subject to transparency requirements.",
+    "3. Public institutions shall publish relevant decisions, policies and reports.",
+    "4. Law may establish narrowly defined exceptions for legitimate security, privacy and investigative purposes.",
+    "5. Such exceptions shall be subject to independent review."
+   ]
+  },
+  {
+   "number": 21,
+   "title": "Economic and Social Rights",
+   "part": "III",
+   "body": [
+    "The State shall progressively promote:",
+    "1. Fair employment opportunities.",
+    "2. Safe working conditions.",
+    "3. Equal pay for equal work.",
+    "4. Reasonable labour protections.",
+    "5. Social security.",
+    "6. Affordable housing.",
+    "7. Access to clean water and sanitation.",
+    "8. Protection against extreme poverty.",
+    "9. Public infrastructure and essential services."
+   ]
+  },
+  {
+   "number": 22,
+   "title": "Limitations on Fundamental Rights",
+   "part": "III",
+   "body": [
+    "1. Rights may be restricted only by constitutionally valid law.",
+    "2. Restrictions must pursue a legitimate objective.",
+    "3. Restrictions must be necessary and proportionate.",
+    "4. The government shall bear the burden of justifying restrictions.",
+    "5. No restriction may destroy the essential substance of a fundamental right.",
+    "6. Courts shall have the authority to review restrictions."
+   ]
+  },
+  {
+   "number": 23,
+   "title": "Civic Responsibilities",
+   "part": "IV",
+   "body": [
+    "Every citizen shall have the responsibility to:",
+    "1. Respect the Constitution.",
+    "2. Respect the rights and freedoms of others.",
+    "3. Participate responsibly in democratic processes.",
+    "4. Reject discrimination and caste-based hierarchy.",
+    "5. Respect lawful public institutions.",
+    "6. Protect public property.",
+    "7. Contribute to society according to their abilities and lawful obligations.",
+    "8. Promote peaceful coexistence."
+   ]
+  },
+  {
+   "number": 24,
+   "title": "Civic Participation",
+   "part": "IV",
+   "body": [
+    "1. Citizens shall be encouraged to participate in public consultations.",
+    "2. Voting shall be a protected democratic right.",
+    "3. Public criticism of government shall remain lawful.",
+    "4. Citizens shall have the right to petition public institutions."
+   ]
+  },
+  {
+   "number": 25,
+   "title": "Separation of Powers",
+   "part": "V",
+   "body": [
+    "Government authority shall be divided among three independent constitutional branches:",
+    "1. The Legislature.",
+    "2. The Executive.",
+    "3. The Judiciary. No branch shall exercise unrestricted control over the others."
+   ]
+  },
+  {
+   "number": 26,
+   "title": "Legislative Authority",
+   "part": "V",
+   "body": [
+    "1. Legislative authority shall belong to the elected representative assembly.",
+    "2. The Legislature shall enact, amend and repeal laws.",
+    "3. It shall approve national budgets.",
+    "4. It shall oversee the Executive.",
+    "5. It shall investigate government misconduct through lawful parliamentary procedures.",
+    "6. Legislative proceedings shall be public except where narrowly justified by law."
+   ]
+  },
+  {
+   "number": 27,
+   "title": "Democratic Elections",
+   "part": "V",
+   "body": [
+    "1. Representatives shall be selected through free, fair and periodic elections.",
+    "2. Elections shall be administered by an independent electoral authority.",
+    "3. Every eligible citizen shall have an equal vote.",
+    "4. Electoral boundaries and procedures shall be regulated by law.",
+    "5. Election manipulation, intimidation and unlawful interference shall be prohibited.",
+    "6. Political competition shall remain open to constitutionally compliant parties."
+   ]
+  },
+  {
+   "number": 28,
+   "title": "Political Parties",
+   "part": "V",
+   "body": [
+    "1. Citizens shall have the right to establish political parties.",
+    "2. Parties shall comply with election law and financial transparency requirements.",
+    "3. No political party shall possess permanent constitutional supremacy.",
+    "4. The peaceful transfer of power shall be mandatory.",
+    "5. Parties advocating constitutional change shall remain subject to democratic and constitutional law."
+   ]
+  },
+  {
+   "number": 29,
+   "title": "Office of the Premier",
+   "part": "VI",
+   "body": [
+    "1. The head of government shall be known as the Premier.",
+    "2. The Premier shall exercise executive authority within constitutional limits.",
+    "3. The Premier shall be responsible for implementing laws and directing government administration.",
+    "4. The Premier shall remain accountable to the Legislature.",
+    "5. The Premier shall not possess authority to suspend the Constitution independently.",
+    "6. The Premier shall not exercise judicial authority."
+   ]
+  },
+  {
+   "number": 30,
+   "title": "Appointment of the Premier",
+   "part": "VI",
+   "body": [
+    "1. The Premier shall be appointed through the constitutionally prescribed parliamentary process.",
+    "2. The Premier must enjoy the confidence of the elected Legislature.",
+    "3. The appointment shall be publicly documented.",
+    "4. No hereditary or personal entitlement to the office shall exist."
+   ]
+  },
+  {
+   "number": 31,
+   "title": "Responsibilities of the Premier",
+   "part": "VI",
+   "body": [
+    "The Premier shall:",
+    "1. Direct national government policy.",
+    "2. Coordinate government ministries.",
+    "3. Present national budgets.",
+    "4. Represent the Union in official governmental affairs.",
+    "5. Ensure implementation of constitutional laws.",
+    "6. Report to the Legislature.",
+    "7. Respect judicial decisions.",
+    "8. Protect the independence of constitutional institutions."
+   ]
+  },
+  {
+   "number": 32,
+   "title": "Removal of the Premier",
+   "part": "VI",
+   "body": [
+    "1. The Premier may be removed through a constitutionally prescribed vote of no confidence.",
+    "2. Serious constitutional violations may initiate lawful removal proceedings.",
+    "3. The Premier shall not prevent lawful succession by dissolving institutions arbitrarily.",
+    "4. Removal shall not invalidate the Constitution or the continuity of the State."
+   ]
+  },
+  {
+   "number": 33,
+   "title": "Cabinet",
+   "part": "VI",
+   "body": [
+    "1. The Premier may appoint ministers according to law.",
+    "2. Ministers shall administer their respective departments.",
+    "3. Ministers shall be individually accountable for their departments.",
+    "4. Cabinet decisions shall remain subject to constitutional and legislative oversight.",
+    "5. Conflicts of interest shall be regulated by law."
+   ]
+  },
+  {
+   "number": 34,
+   "title": "Abolition of the Supreme Leader Office",
+   "part": "VI",
+   "body": [
+    "1. The office of Supreme Leader shall not form part of the constitutional government of the Dexocratic Union.",
+    "2. No individual shall possess supreme executive, legislative and judicial authority simultaneously.",
+    "3. No alternative office shall be created to reproduce the unrestricted powers of the abolished office.",
+    "4. The Premier shall remain an accountable constitutional officeholder, not an absolute ruler.",
+    "5. The title of Supreme Leader shall have no independent constitutional authority.",
+    "6. Any proposal to restore such an office shall require the special constitutional amendment procedure applicable to foundational provisions."
+   ]
+  },
+  {
+   "number": 35,
+   "title": "Judicial Independence",
+   "part": "VII",
+   "body": [
+    "1. The Judiciary shall be independent of the Executive and Legislature.",
+    "2. Judges shall decide cases according to law and evidence.",
+    "3. No public official shall unlawfully influence judicial decisions.",
+    "4. Judicial appointments shall follow transparent procedures.",
+    "5. Judges shall enjoy security of tenure subject to constitutional accountability."
+   ]
+  },
+  {
+   "number": 36,
+   "title": "Constitutional Court",
+   "part": "VII",
+   "body": [
+    "1. A Constitutional Court shall be established.",
+    "2. It shall interpret this Constitution.",
+    "3. It shall determine the constitutional validity of laws.",
+    "4. It shall resolve disputes between constitutional institutions.",
+    "5. It shall review government actions that allegedly violate fundamental rights.",
+    "6. Its decisions shall be binding on public institutions."
+   ]
+  },
+  {
+   "number": 37,
+   "title": "Judicial Review",
+   "part": "VII",
+   "body": [
+    "1. Every citizen shall have access to appropriate judicial remedies.",
+    "2. Courts may invalidate unconstitutional government actions.",
+    "3. Courts may order public institutions to comply with constitutional obligations.",
+    "4. No government department shall possess immunity from constitutional review."
+   ]
+  },
+  {
+   "number": 38,
+   "title": "Ordinary Courts",
+   "part": "VII",
+   "body": [
+    "The Union shall maintain an independent judicial system with appropriate trial, appellate and specialised courts. Their jurisdiction, procedures and powers shall be established by law."
+   ]
+  },
+  {
+   "number": 39,
+   "title": "Electoral Commission",
+   "part": "VIII",
+   "body": [
+    "1. An independent Electoral Commission shall administer elections.",
+    "2. It shall supervise electoral procedures.",
+    "3. It shall investigate electoral irregularities.",
+    "4. It shall protect electoral fairness.",
+    "5. Its members shall not act under direct partisan instructions."
+   ]
+  },
+  {
+   "number": 40,
+   "title": "Auditor-General",
+   "part": "VIII",
+   "body": [
+    "1. An independent Auditor-General shall audit public expenditure.",
+    "2. Government departments shall provide access to relevant financial records.",
+    "3. Audit findings shall be reported to the Legislature.",
+    "4. Financial misconduct shall be referred to appropriate authorities."
+   ]
+  },
+  {
+   "number": 41,
+   "title": "Anti-Corruption Authority",
+   "part": "VIII",
+   "body": [
+    "1. An independent anti-corruption authority shall be established.",
+    "2. It shall investigate corruption in public institutions.",
+    "3. It shall operate without partisan interference.",
+    "4. Its investigations shall respect due process.",
+    "5. Public officials shall not be immune from lawful investigation."
+   ]
+  },
+  {
+   "number": 42,
+   "title": "Public Service Commission",
+   "part": "VIII",
+   "body": [
+    "1. Public appointments shall be based on merit, fairness and equal opportunity.",
+    "2. Political loyalty shall not replace professional competence.",
+    "3. Civil servants shall remain politically neutral in the execution of official duties.",
+    "4. Public service recruitment shall be transparent."
+   ]
+  },
+  {
+   "number": 43,
+   "title": "Economic Model",
+   "part": "IX",
+   "body": [
+    "1. The Union shall adopt a mixed economic system.",
+    "2. Private enterprise and public enterprise shall coexist.",
+    "3. Markets shall operate under fair competition and appropriate regulation.",
+    "4. The State may own and operate essential public services.",
+    "5. Economic policy shall promote opportunity, productivity and social welfare."
+   ]
+  },
+  {
+   "number": 44,
+   "title": "Taxation",
+   "part": "IX",
+   "body": [
+    "1. Taxation shall be established through law.",
+    "2. The tax system shall promote fairness and economic responsibility.",
+    "3. Progressive taxation may be implemented according to income and ability to pay.",
+    "4. Public revenue shall be used transparently.",
+    "5. No tax shall be imposed arbitrarily."
+   ]
+  },
+  {
+   "number": 45,
+   "title": "Public Services",
+   "part": "IX",
+   "body": [
+    "The Union shall work towards universal and affordable provision of:",
+    "1. Healthcare.",
+    "2. Education.",
+    "3. Public transportation.",
+    "4. Electricity and essential utilities.",
+    "5. Clean water.",
+    "6. Sanitation.",
+    "7. Digital public infrastructure.",
+    "8. Social protection."
+   ]
+  },
+  {
+   "number": 46,
+   "title": "Labour",
+   "part": "IX",
+   "body": [
+    "1. Workers shall have the right to organise.",
+    "2. Forced labour shall be prohibited.",
+    "3. Workplace discrimination shall be unlawful.",
+    "4. Labour protections shall be established through legislation.",
+    "5. Workers shall have access to lawful dispute-resolution procedures."
+   ]
+  },
+  {
+   "number": 47,
+   "title": "People's Referendum",
+   "part": "X",
+   "body": [
+    "1. Direct national democracy shall be exercised through constitutional referendums.",
+    "2. Referendums shall be conducted only under legally established procedures.",
+    "3. Citizens shall have the right to participate in authorised national referendums.",
+    "4. Referendum questions shall be clearly worded and publicly accessible.",
+    "5. Results shall be determined through transparent counting and independent supervision."
+   ]
+  },
+  {
+   "number": 48,
+   "title": "Scope of Referendums",
+   "part": "X",
+   "body": [
+    "Referendums may address:",
+    "1. Constitutional amendments.",
+    "2. Major national policy questions.",
+    "3. Territorial and constitutional arrangements.",
+    "4. Other matters expressly authorised by law."
+   ]
+  },
+  {
+   "number": 49,
+   "title": "Referendum Safeguards",
+   "part": "X",
+   "body": [
+    "1. Referendums shall not override fundamental rights.",
+    "2. Questions shall not be designed to discriminate against protected groups.",
+    "3. Constitutional review may determine whether a proposed referendum is lawful.",
+    "4. Electoral authorities shall ensure neutrality.",
+    "5. Referendums shall not replace the ordinary functioning of representative government."
+   ]
+  },
+  {
+   "number": 50,
+   "title": "Declaration of Emergency",
+   "part": "XI",
+   "body": [
+    "1. A national emergency may be declared only under circumstances defined by law.",
+    "2. The declaration shall specify its grounds, territorial scope and duration.",
+    "3. The Legislature shall review the declaration.",
+    "4. Emergency powers shall remain subject to judicial review.",
+    "5. No emergency declaration shall automatically grant unrestricted power to the Premier."
+   ]
+  },
+  {
+   "number": 51,
+   "title": "Limits on Emergency Powers",
+   "part": "XI",
+   "body": [
+    "1. Emergency powers shall be temporary.",
+    "2. They shall be proportionate to the emergency.",
+    "3. Fundamental constitutional protections shall remain in force.",
+    "4. Arbitrary detention and unlawful punishment shall remain prohibited.",
+    "5. Emergency powers shall not be used to eliminate democratic institutions.",
+    "6. Extensions shall require renewed legislative authorisation."
+   ]
+  },
+  {
+   "number": 52,
+   "title": "Continuity of Government",
+   "part": "XI",
+   "body": [
+    "1. Constitutional institutions shall continue operating during emergencies wherever reasonably possible.",
+    "2. The succession of executive authority shall follow established law.",
+    "3. No individual shall obtain permanent authority through an emergency declaration."
+   ]
+  },
+  {
+   "number": 53,
+   "title": "Defence Forces",
+   "part": "XII",
+   "body": [
+    "1. The Union may maintain defence forces for national security.",
+    "2. Defence forces shall remain subordinate to civilian constitutional authority.",
+    "3. Their conduct shall comply with applicable law.",
+    "4. They shall not determine political leadership.",
+    "5. They shall not interfere in ordinary democratic elections."
+   ]
+  },
+  {
+   "number": 54,
+   "title": "National Security Oversight",
+   "part": "XII",
+   "body": [
+    "1. Security institutions shall operate under legal authority.",
+    "2. Legislative oversight shall be maintained.",
+    "3. Security-related secrecy shall not eliminate accountability.",
+    "4. Unlawful conduct shall be subject to investigation."
+   ]
+  },
+  {
+   "number": 55,
+   "title": "Administrative Organisation",
+   "part": "XIII",
+   "body": [
+    "1. The Union may establish states, provinces, territories or other administrative divisions.",
+    "2. Their powers shall be determined by constitutional law.",
+    "3. Local governments shall receive appropriate administrative and financial authority.",
+    "4. Local institutions shall remain subject to constitutional rights."
+   ]
+  },
+  {
+   "number": 56,
+   "title": "Local Democracy",
+   "part": "XIII",
+   "body": [
+    "1. Local representatives shall be elected through democratic processes.",
+    "2. Local authorities shall administer community services.",
+    "3. Local budgets shall be publicly accountable.",
+    "4. Citizens shall have opportunities to participate in local governance."
+   ]
+  },
+  {
+   "number": 57,
+   "title": "Special Administrative Territories",
+   "part": "XIII",
+   "body": [
+    "1. The Union may designate special administrative territories through legislation.",
+    "2. Such territories shall remain under constitutional jurisdiction.",
+    "3. Special administrative arrangements shall not eliminate fundamental rights.",
+    "4. Restrictions shall be proportionate, reviewable and subject to judicial oversight.",
+    "5. Residents shall retain access to appropriate legal remedies."
+   ]
+  },
+  {
+   "number": 58,
+   "title": "Environmental Protection",
+   "part": "XIV",
+   "body": [
+    "1. The State shall protect the natural environment.",
+    "2. Environmental degradation shall be regulated through law.",
+    "3. Sustainable development shall guide national planning.",
+    "4. Natural resources shall be managed in the public interest."
+   ]
+  },
+  {
+   "number": 59,
+   "title": "Future Generations",
+   "part": "XIV",
+   "body": [
+    "Government policy shall consider the long-term welfare of future generations, including environmental sustainability, public infrastructure and economic stability."
+   ]
+  },
+  {
+   "number": 60,
+   "title": "Transparency",
+   "part": "XV",
+   "body": [
+    "1. Government decisions shall be subject to transparency requirements.",
+    "2. Public expenditure shall be disclosed.",
+    "3. Public officials shall declare relevant conflicts of interest.",
+    "4. Whistleblowers acting in good faith shall receive legal protection."
+   ]
+  },
+  {
+   "number": 61,
+   "title": "Abuse of Office",
+   "part": "XV",
+   "body": [
+    "1. Public office shall be exercised for public purposes.",
+    "2. Corruption, unlawful enrichment and abuse of authority shall be punishable under law.",
+    "3. No individual shall receive immunity merely because of their position.",
+    "4. The law shall apply equally to government leaders and ordinary citizens."
+   ]
+  },
+  {
+   "number": 62,
+   "title": "Removal of Public Officials",
+   "part": "XV",
+   "body": [
+    "1. Public officials may be removed through constitutionally prescribed procedures.",
+    "2. Serious misconduct shall be investigated independently.",
+    "3. Removal procedures shall respect due process.",
+    "4. No official shall be above accountability."
+   ]
+  },
+  {
+   "number": 63,
+   "title": "Amendment Authority",
+   "part": "XVI",
+   "body": [
+    "1. This Constitution may be amended only through established constitutional procedures.",
+    "2. Amendments shall require legislative approval.",
+    "3. Amendments affecting foundational principles shall require enhanced approval and a national referendum.",
+    "4. No executive order shall amend this Constitution."
+   ]
+  },
+  {
+   "number": 64,
+   "title": "Protected Constitutional Principles",
+   "part": "XVI",
+   "body": [
+    "The following principles shall receive special constitutional protection:",
+    "1. Popular sovereignty.",
+    "2. Constitutional supremacy.",
+    "3. Democratic government.",
+    "4. Secularism.",
+    "5. Equality before the law.",
+    "6. Fundamental human rights.",
+    "7. Judicial independence.",
+    "8. Separation of powers.",
+    "9. The abolition of unrestricted supreme-leadership authority.",
+    "10. The peaceful transfer of political power. No amendment shall abolish the essential substance of these principles or establish unrestricted personal rule."
+   ]
+  },
+  {
+   "number": 65,
+   "title": "Amendment Procedure",
+   "part": "XVI",
+   "body": [
+    "1. An amendment proposal may originate from the Legislature.",
+    "2. It shall be publicly presented.",
+    "3. It shall undergo legislative debate.",
+    "4. It shall require the constitutionally prescribed supermajority.",
+    "5. Where required, it shall be submitted to a national referendum.",
+    "6. Following approval, it shall be formally promulgated and published."
+   ]
+  },
+  {
+   "number": 66,
+   "title": "Constitutional Interpretation",
+   "part": "XVII",
+   "body": [
+    "1. The Constitution shall be interpreted as a unified legal document.",
+    "2. Fundamental rights shall receive interpretations that preserve their practical effectiveness.",
+    "3. No provision shall be interpreted to grant unrestricted authority to any individual.",
+    "4. Ambiguities shall be resolved consistently with equality, liberty, democracy and constitutional supremacy."
+   ]
+  },
+  {
+   "number": 67,
+   "title": "Existing Laws",
+   "part": "XVII",
+   "body": [
+    "1. Existing laws shall remain effective to the extent that they are consistent with this Constitution.",
+    "2. Inconsistent laws shall be amended or invalidated through lawful procedures.",
+    "3. Existing public institutions shall continue until constitutionally restructured or replaced."
+   ]
+  },
+  {
+   "number": 68,
+   "title": "Oath of Office",
+   "part": "XVII",
+   "body": [
+    "Every constitutional officeholder shall swear or affirm:",
+    "\"I solemnly swear or affirm that I will uphold the Constitution of the Dexocratic Union, protect the rights and freedoms of its people, perform my duties impartially and faithfully, and never place personal or political authority above the Constitution.\""
+   ]
+  },
+  {
+   "number": 69,
+   "title": "Constitutional Authority",
+   "part": "XVIII",
+   "body": [
+    "This Constitution shall bind:",
+    "1. The Legislature.",
+    "2. The Premier and Cabinet.",
+    "3. The Judiciary.",
+    "4. All government departments.",
+    "5. Independent constitutional institutions.",
+    "6. Regional and local governments.",
+    "7. All public officials."
+   ]
+  },
+  {
+   "number": 70,
+   "title": "Entry into Force",
+   "part": "XVIII",
+   "body": [
+    "1. This Constitution shall enter into force upon its lawful adoption.",
+    "2. All constitutional institutions shall be established or regularised according to its provisions.",
+    "3. Existing laws and administrative arrangements shall be brought into conformity with it.",
+    "4. The Constitution shall remain in force until lawfully amended in accordance with its own procedures."
+   ]
+  }
+ ],
+ "closing": [
+ "The Constitution is the supreme expression of the collective will of the people of the Dexocratic Union. No leader is greater than the law. No institution is greater than the Constitution. No citizen is lesser than another. Government exists to serve the people, not to rule over them without accountability."
+]
+});
 })();
 </script>
 </body>

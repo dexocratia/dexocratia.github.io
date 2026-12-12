@@ -156,6 +156,36 @@
     width: 100%; height: 100%; aspect-ratio: auto;
   }
 
+
+  .subtitle-panel {
+    display: none; width: 100%; max-width: 960px; padding: 18px;
+    border: 1px solid #e5e3dc; border-radius: 14px; background: #f8f7f3;
+    color: #141413; gap: 12px;
+  }
+  .subtitle-panel.open { display: grid; }
+  .subtitle-heading { font: 700 16px "Space Grotesk", Inter, sans-serif; }
+  .subtitle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .subtitle-panel input[type=file] { max-width: 100%; font: inherit; font-size: 13px; }
+  .subtitle-panel input[type=search] {
+    flex: 1; min-width: 160px; min-height: 40px; padding: 8px 11px;
+    border: 1px solid #d3d0c8; border-radius: 8px; background: #fff; color: #141413; font: inherit;
+  }
+  .subtitle-status { color: #5c5c58; font-size: 13px; line-height: 1.5; }
+  .subtitle-results { display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+  .subtitle-result {
+    display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 9px 10px;
+    border: 0; border-radius: 8px; background: #eeece6; color: #141413; text-align: left; cursor: pointer;
+  }
+  .subtitle-result:hover { background: #e5e2d9; }
+  .subtitle-result time { flex: 0 0 auto; color: #565650; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .subtitle-result span { min-width: 0; font-size: 13px; line-height: 1.4; white-space: pre-wrap; }
+  .subtitle-panel button:focus-visible, .subtitle-panel input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .controls { gap: 2px; padding-inline: 6px; }
+    .controls .btn { width: 34px; height: 38px; }
+    .time { font-size: 11px; padding: 0 2px; }
+  }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -187,10 +217,24 @@
           <button class="btn" id="mute" type="button" aria-label="Mute"></button>
           <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
         </div>
+        <button class="btn" id="captions" type="button" aria-label="Subtitles" aria-expanded="false" title="Subtitles">CC</button>
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
       </div>
     </div>
   </div>
+
+  <section class="subtitle-panel" id="subtitlePanel" aria-label="Subtitle tools">
+    <div class="subtitle-heading">DexPlayer subtitle tools</div>
+    <div class="subtitle-row">
+      <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
+      <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
+    </div>
+    <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Loading the Rust subtitle engine…</div>
+    <div class="subtitle-row">
+      <input id="subtitleSearch" type="search" placeholder="Search subtitles…" aria-label="Search subtitles" disabled>
+    </div>
+    <div class="subtitle-results" id="subtitleResults" aria-live="polite"></div>
+  </section>
 
   <p class="caption">Hosted on the Dexocratia website.</p>
 </main>
@@ -214,6 +258,10 @@
   var hit = $('hit'), big = $('big'), playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
   var seek = $('seek'), vol = $('vol'), fill = $('fill'), loaded = $('loaded'), timeEl = $('time');
   var dragging = false;
+  var captionsBtn = $('captions'), subtitlePanel = $('subtitlePanel');
+  var subtitleFile = $('subtitleFile'), subtitleSearch = $('subtitleSearch');
+  var subtitleStatus = $('subtitleStatus'), subtitleResults = $('subtitleResults');
+  var subtitleEngine = null, subtitleText = '', activeTrack = null;
 
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
@@ -270,6 +318,120 @@
     v.currentTime = Math.min(dur, Math.max(0, v.currentTime + sec));
     tick();
   }
+
+
+  function subtitleTime(seconds) {
+    var whole = Math.max(0, Math.floor(seconds || 0));
+    var hours = Math.floor(whole / 3600), minutes = Math.floor((whole % 3600) / 60), secs = whole % 60;
+    return (hours ? hours + ':' + String(minutes).padStart(2, '0') : minutes) + ':' + String(secs).padStart(2, '0');
+  }
+
+  function setSubtitleStatus(message) {
+    subtitleStatus.textContent = message;
+  }
+
+  async function loadSubtitleEngine() {
+    try {
+      var module = await import('./tools/dexplayer-wasm/pkg/dexplayer_wasm.js');
+      await module.default();
+      subtitleEngine = module;
+      subtitleSearch.disabled = !subtitleText;
+      setSubtitleStatus('Rust/WebAssembly subtitle engine ready. Load a .vtt file to begin.');
+    } catch (error) {
+      setSubtitleStatus('The Rust subtitle engine is not ready yet. The WebAssembly build may still be running; refresh this page shortly.');
+      console.error('DexPlayer WebAssembly could not be loaded:', error);
+    }
+  }
+
+  function renderSubtitleResults(items) {
+    subtitleResults.replaceChildren();
+    if (!items.length) {
+      if (subtitleSearch.value.trim()) {
+        var empty = document.createElement('div');
+        empty.className = 'subtitle-status';
+        empty.textContent = 'No matching subtitles found.';
+        subtitleResults.appendChild(empty);
+      }
+      return;
+    }
+    items.slice(0, 100).forEach(function (cue) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'subtitle-result';
+      var time = document.createElement('time');
+      time.textContent = subtitleTime(cue.start);
+      var text = document.createElement('span');
+      text.textContent = cue.text;
+      button.append(time, text);
+      button.addEventListener('click', function () {
+        v.currentTime = cue.start;
+        if (v.paused) {
+          var result = v.play();
+          if (result && result.catch) result.catch(function () {});
+        }
+      });
+      subtitleResults.appendChild(button);
+    });
+  }
+
+  captionsBtn.addEventListener('click', function () {
+    var open = subtitlePanel.classList.toggle('open');
+    captionsBtn.setAttribute('aria-expanded', String(open));
+    if (open) subtitleFile.focus();
+  });
+
+  subtitleFile.addEventListener('change', async function () {
+    var file = subtitleFile.files && subtitleFile.files[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.vtt')) {
+      setSubtitleStatus('Please choose a WebVTT (.vtt) subtitle file.');
+      subtitleFile.value = '';
+      return;
+    }
+    try {
+      subtitleText = await file.text();
+      if (!subtitleEngine) {
+        setSubtitleStatus('The Rust subtitle engine is still loading. Please try again in a moment.');
+        return;
+      }
+      var cues = JSON.parse(subtitleEngine.parse_vtt(subtitleText));
+      if (activeTrack) {
+        while (activeTrack.cues && activeTrack.cues.length) activeTrack.removeCue(activeTrack.cues[0]);
+      } else {
+        activeTrack = v.addTextTrack('subtitles', 'Uploaded subtitles', 'en');
+      }
+      activeTrack.mode = 'showing';
+      cues.forEach(function (cue) {
+        var CueType = window.VTTCue || window.TextTrackCue;
+        if (CueType) activeTrack.addCue(new CueType(cue.start, cue.end, cue.text));
+      });
+      subtitleSearch.disabled = false;
+      subtitleSearch.value = '';
+      renderSubtitleResults([]);
+      setSubtitleStatus('Loaded ' + cues.length + ' subtitle cues from ' + file.name + '. Captions are enabled.');
+    } catch (error) {
+      subtitleText = '';
+      subtitleSearch.disabled = true;
+      setSubtitleStatus(error.message || 'Could not read this subtitle file.');
+    }
+  });
+
+  subtitleSearch.addEventListener('input', function () {
+    if (!subtitleEngine || !subtitleText) return;
+    try {
+      var matches = JSON.parse(subtitleEngine.search_vtt(subtitleText, subtitleSearch.value));
+      renderSubtitleResults(matches);
+      if (subtitleSearch.value.trim()) {
+        setSubtitleStatus(matches.length + ' matching subtitle cue(s). Select a result to jump to that point.');
+      } else {
+        setSubtitleStatus('Search subtitles or select a caption result to jump to it.');
+      }
+    } catch (error) {
+      setSubtitleStatus('Subtitle search could not be completed.');
+    }
+  });
+
+  loadSubtitleEngine();
 
   hit.addEventListener('click', toggle);
   big.addEventListener('click', toggle);

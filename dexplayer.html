@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dexplayer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #141413;
+    --muted: #5c5c58;
+    --red: #ff0033;
+    --blue: #0077ff;
+    --gold: #ffc870;
+    --glass: rgba(28, 28, 27, 0.58);
+    --glass-strong: rgba(28, 28, 27, 0.78);
+    --text: #f4f2ec;
+    --text-muted: #b9b7af;
+    --flag-grad: linear-gradient(90deg, var(--red), var(--blue));
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; }
+
+  .page {
+    padding-block: 40px 52px;
+    padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px));
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+  }
+  .heading { width: 100%; max-width: 960px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .brand i { width: 12px; height: 12px; background: var(--gold); display: inline-block; border-radius: 2px; }
+  .tag { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+
+  .player {
+    width: 100%; max-width: 960px;
+    border-radius: 16px; overflow: hidden;
+    background: #000;
+    box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 16px 40px -16px rgba(20,20,19,.35);
+    position: relative;
+  }
+  .player:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .screen { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .hit { position: absolute; inset: 0; background: transparent; border: 0; padding: 0; cursor: pointer; z-index: 1; }
+
+  .big {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+    width: 84px; height: 84px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--glass); color: var(--text);
+    -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%);
+    border: 0; cursor: pointer;
+    transition: transform .15s ease, background .15s ease, opacity .2s ease;
+    opacity: 0; pointer-events: none;
+  }
+  .big.show { opacity: 1; pointer-events: auto; }
+  .big:hover { background: var(--glass-strong); transform: translate(-50%, -50%) scale(1.05); }
+  .big:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .big svg { width: 32px; height: 32px; }
+
+  .spinner {
+    position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 2;
+    border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold);
+    animation: spin .9s linear infinite; display: none; pointer-events: none;
+  }
+  .spinner.show { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice {
+    position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center;
+    padding: 28px; text-align: center; color: #fff; background: rgba(20,20,19,.94);
+    font-size: 15px; line-height: 1.6;
+  }
+  .notice.show { display: flex; }
+  .notice code { background: rgba(255,255,255,.14); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+  /* Floating dark glass control bar over the video. */
+  .controls {
+    position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+    display: flex; align-items: center; gap: 6px;
+    height: 58px; padding: 0 10px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(120%); backdrop-filter: blur(18px) saturate(120%);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    color: var(--text);
+  }
+  .btn {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--text); cursor: pointer;
+    transition: background .15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,.12); }
+  .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .btn svg { width: 22px; height: 22px; }
+
+  .time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; padding: 0 6px; }
+  .time b { color: var(--text); font-weight: 600; }
+
+  .progress { position: relative; flex: 1; height: 30px; display: flex; align-items: center; min-width: 80px; }
+  .progress .rail { position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); transition: height .12s ease; }
+  .progress .loaded { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: rgba(255,255,255,.34); transition: height .12s ease; }
+  .progress .fill { position: absolute; left: 0; height: 4px; border-radius: 2px; width: 0; background: var(--flag-grad); transition: height .12s ease; }
+  .progress:hover .rail, .progress:hover .loaded, .progress:hover .fill,
+  .progress:focus-within .rail, .progress:focus-within .loaded, .progress:focus-within .fill { height: 6px; }
+  .progress input[type=range] {
+    -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%;
+    background: transparent; margin: 0; cursor: pointer;
+  }
+  .progress input[type=range]:focus { outline: none; }
+  .progress input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  .progress input[type=range]::-webkit-slider-runnable-track { background: transparent; height: 30px; }
+  .progress input[type=range]::-moz-range-track { background: transparent; height: 30px; }
+  .progress input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; margin-top: 8px; border-radius: 50%;
+    background: #fff; border: 0; opacity: 0; transition: opacity .12s ease;
+  }
+  .progress input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; opacity: 0; }
+  .progress:hover input[type=range]::-webkit-slider-thumb, .progress:focus-within input[type=range]::-webkit-slider-thumb,
+  .progress input[type=range]:active::-webkit-slider-thumb { opacity: 1; }
+  .progress:hover input[type=range]::-moz-range-thumb, .progress:focus-within input[type=range]::-moz-range-thumb { opacity: 1; }
+
+  .volume { display: flex; align-items: center; gap: 4px; }
+  .volume input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 0; opacity: 0; height: 30px; margin: 0;
+    background: transparent; cursor: pointer; transition: width .2s ease, opacity .2s ease;
+  }
+  .volume:hover input[type=range], .volume:focus-within input[type=range] { width: 92px; opacity: 1; }
+  .volume input[type=range]::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(var(--blue), var(--blue)) 0 0 / var(--v, 100%) 100% no-repeat, rgba(255,255,255,.22);
+  }
+  .volume input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
+  .volume input[type=range]::-moz-range-progress { height: 4px; background: var(--blue); border-radius: 2px; }
+  .volume input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #fff; border: 0; }
+  .volume input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
+  .volume input[type=range]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .caption { font-size: 14px; color: var(--muted); margin: 0; text-align: center; max-width: 60ch; line-height: 1.6; }
+
+  /* Embed mode (?embed=1): only the video and its controls, no page chrome. */
+  .embed-only html, .embed-only body { background: #000; }
+  .embed-only .heading, .embed-only .caption, .embed-only .band { display: none; }
+  .embed-only .page { padding: 0; gap: 0; min-height: 100%; justify-content: center; }
+  .embed-only .player { max-width: none; border-radius: 0; box-shadow: none; }
+
+  /* Fullscreen: fill the screen and center the video in both directions. */
+  .player:fullscreen, .player:-webkit-full-screen {
+    max-width: none; width: 100%; height: 100%; border-radius: 0; box-shadow: none;
+    display: flex; align-items: center; justify-content: center; background: #000;
+  }
+  .player:fullscreen .screen, .player:-webkit-full-screen .screen {
+    width: 100%; height: 100%; aspect-ratio: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="heading">
+    <div class="brand"><i aria-hidden="true"></i>Dexocratia</div>
+    <span class="tag">Official video</span>
+  </header>
+
+  <div class="player" id="player" tabindex="0" aria-label="Video player. Space plays or pauses. Left and right arrows seek.">
+    <div class="screen">
+      <video id="v" src="video.mp4" playsinline preload="metadata"></video>
+      <button class="hit" id="hit" type="button" aria-label="Play or pause"></button>
+      <button class="big" id="big" type="button" aria-label="Play"></button>
+      <div class="spinner" id="spin" aria-hidden="true"></div>
+      <div class="notice" id="notice" role="status"></div>
+
+      <div class="controls">
+        <button class="btn" id="play" type="button" aria-label="Play"></button>
+        <span class="time" id="time"><b>0:00</b> / 0:00</span>
+        <div class="progress" id="progress">
+          <div class="rail"></div>
+          <div class="loaded" id="loaded"></div>
+          <div class="fill" id="fill"></div>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        </div>
+        <div class="volume">
+          <button class="btn" id="mute" type="button" aria-label="Mute"></button>
+          <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
+        </div>
+        <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
+      </div>
+    </div>
+  </div>
+
+  <p class="caption">Hosted on the Dexocratia website.</p>
+</main>
+
+<script>
+(function () {
+  if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add('embed-only');
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ICON = {
+    play:   '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 4.5L18.5 12L5.5 19.5Z"/></svg>',
+    pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',
+    muted:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    full:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    exit:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+  };
+
+  var player = $('player'), v = $('v'), notice = $('notice'), spin = $('spin');
+  var hit = $('hit'), big = $('big'), playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
+  var seek = $('seek'), vol = $('vol'), fill = $('fill'), loaded = $('loaded'), timeEl = $('time');
+  var dragging = false;
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(r).padStart(2, '0');
+  }
+  function showNotice(html) { notice.innerHTML = html; notice.classList.add('show'); spin.classList.remove('show'); }
+  function hideNotice() { notice.classList.remove('show'); }
+
+  function paintPlay() {
+    var label, icon;
+    if (v.ended) { icon = ICON.replay; label = 'Replay'; }
+    else if (!v.paused) { icon = ICON.pause; label = 'Pause'; }
+    else { icon = ICON.play; label = 'Play'; }
+    playBtn.innerHTML = icon; playBtn.setAttribute('aria-label', label);
+    big.innerHTML = icon; big.setAttribute('aria-label', label);
+    big.classList.toggle('show', v.paused || v.ended);
+  }
+
+  function paintVolume() {
+    var muted = v.muted || v.volume === 0;
+    muteBtn.innerHTML = muted ? ICON.muted : ICON.volume;
+    muteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    var pct = muted ? 0 : Math.round(v.volume * 100);
+    vol.value = pct;
+    vol.style.setProperty('--v', pct + '%');
+  }
+
+  function bufferedEnd() {
+    var b = v.buffered;
+    return b.length ? b.end(b.length - 1) : 0;
+  }
+
+  function tick() {
+    var dur = isFinite(v.duration) ? v.duration : 0, cur = v.currentTime || 0;
+    var frac = dur ? Math.min(1, cur / dur) : 0;
+    fill.style.width = (frac * 100) + '%';
+    loaded.style.width = (dur ? Math.min(1, bufferedEnd() / dur) * 100 : 0) + '%';
+    if (!dragging) seek.value = Math.round(frac * 1000);
+    timeEl.innerHTML = '<b>' + fmt(cur) + '</b> / ' + fmt(dur);
+  }
+
+  function toggle() {
+    if (v.ended) { v.currentTime = 0; }
+    if (v.paused) {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { showNotice('This video could not start. Try again.'); });
+    } else {
+      v.pause();
+    }
+  }
+  function seekBy(sec) {
+    var dur = isFinite(v.duration) ? v.duration : 0;
+    v.currentTime = Math.min(dur, Math.max(0, v.currentTime + sec));
+    tick();
+  }
+
+  hit.addEventListener('click', toggle);
+  big.addEventListener('click', toggle);
+  playBtn.addEventListener('click', toggle);
+
+  seek.addEventListener('input', function () {
+    dragging = true;
+    var dur = isFinite(v.duration) ? v.duration : 0, frac = seek.value / 1000;
+    fill.style.width = (frac * 100) + '%';
+    timeEl.innerHTML = '<b>' + fmt(frac * dur) + '</b> / ' + fmt(dur);
+  });
+  seek.addEventListener('change', function () {
+    var dur = isFinite(v.duration) ? v.duration : 0;
+    v.currentTime = (seek.value / 1000) * dur;
+    dragging = false;
+    tick();
+  });
+
+  muteBtn.addEventListener('click', function () {
+    if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 0.6; }
+    else { v.muted = true; }
+    paintVolume();
+  });
+  vol.addEventListener('input', function () {
+    v.volume = Number(vol.value) / 100;
+    if (v.volume > 0) v.muted = false;
+    paintVolume();
+  });
+
+  function fullscreenEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  fsBtn.addEventListener('click', function () {
+    if (fullscreenEl()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var req = player.requestFullscreen || player.webkitRequestFullscreen;
+      if (req) { var p = req.call(player); if (p && p.catch) p.catch(function () {}); }
+    }
+  });
+  function paintFs() {
+    var on = !!fullscreenEl();
+    fsBtn.innerHTML = on ? ICON.exit : ICON.full;
+    fsBtn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Fullscreen');
+  }
+  document.addEventListener('fullscreenchange', paintFs);
+  document.addEventListener('webkitfullscreenchange', paintFs);
+
+  // Keys only when the player itself has focus.
+  player.addEventListener('keydown', function (e) {
+    if (e.target !== player && e.target !== hit && e.target !== big) return;
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seekBy(-5); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); seekBy(5); }
+    else if (e.key === 'm') { e.preventDefault(); muteBtn.click(); }
+    else if (e.key === 'f') { e.preventDefault(); fsBtn.click(); }
+  });
+
+  v.addEventListener('loadedmetadata', function () { tick(); });
+  v.addEventListener('timeupdate', tick);
+  v.addEventListener('progress', tick);
+  v.addEventListener('durationchange', tick);
+  v.addEventListener('play', function () { paintPlay(); hideNotice(); });
+  v.addEventListener('pause', function () { paintPlay(); tick(); });
+  v.addEventListener('ended', function () { paintPlay(); tick(); });
+  v.addEventListener('waiting', function () { spin.classList.add('show'); });
+  v.addEventListener('playing', function () { spin.classList.remove('show'); });
+  v.addEventListener('canplay', function () { spin.classList.remove('show'); });
+  v.addEventListener('volumechange', paintVolume);
+  v.addEventListener('error', function () {
+    var code = v.error ? v.error.code : 0;
+    showNotice(code === 4
+      ? 'This video could not be played. Its file is missing or in a format this browser cannot play.'
+      : 'This video could not be loaded. Check that video.mp4 is in the same folder.');
+  });
+
+  if (location.protocol === 'file:') {
+    // Local files play in most browsers; nothing special is needed.
+  }
+
+  paintPlay();
+  paintVolume();
+  paintFs();
+  tick();
+})();
+</script>
+</body>
+</html>

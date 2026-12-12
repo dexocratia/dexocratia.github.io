@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "video.mp4"
+      - "dexplayer.html"
       - ".github/workflows/build-dexplayer-qualities.yml"
 
 permissions:

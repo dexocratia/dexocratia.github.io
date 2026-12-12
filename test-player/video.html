@@ -65,8 +65,7 @@
   .big.show { opacity: 1; pointer-events: auto; }
   .big:hover { background: var(--gold); transform: translate(-50%, -50%) scale(1.05); }
   .big:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-  .big svg { width: 30px; height: 30px; margin-left: 4px; }
-  .big.is-pause svg { margin-left: 0; }
+  .big svg { width: 30px; height: 30px; }
 
   .spinner {
     position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
@@ -183,7 +182,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var ICON = {
-    play:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>',
+    play:   '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 4.5L18.5 12L5.5 19.5Z"/></svg>',
     pause:  '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.4" height="15" rx="1"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1"/></svg>',
     replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4.5V9h4.5"/></svg>',
     volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.5a7.6 7.6 0 0 1 0 11"/></svg>',

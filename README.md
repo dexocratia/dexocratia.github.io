@@ -47,7 +47,7 @@ The Dexocratic Union acknowledges the people and tools that help develop and mai
 AI tools have assisted with website development, code generation, review, debugging, and maintenance.
 
 - 🧠 **Claude** — Assistance with website development, code generation, and implementation.
-- 💻 **ChatGPT** — Assistance with code review, debugging, repository maintenance, and troubleshooting.
+- 💻 **ChatGPT** — Assistance with code review, debugging, repository maintenance, and troubleshooting. (Changes made by ChatGPT may appear as changes made by the IT Department, Dexocratia.)
 
 ### 🛠️ Project Contributions
 

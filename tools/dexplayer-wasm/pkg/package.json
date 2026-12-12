@@ -1,0 +1,16 @@
+{
+  "name": "dexplayer-wasm",
+  "type": "module",
+  "description": "Rust/WebAssembly subtitle parser and search engine for DexPlayer",
+  "version": "0.1.0",
+  "files": [
+    "dexplayer_wasm_bg.wasm",
+    "dexplayer_wasm.js",
+    "dexplayer_wasm.d.ts"
+  ],
+  "main": "dexplayer_wasm.js",
+  "types": "dexplayer_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

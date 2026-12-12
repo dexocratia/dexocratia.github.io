@@ -292,7 +292,7 @@
         <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
         <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
       </div>
-      <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Loading the Rust subtitle engine…</div>
+      <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Ready to load a WebVTT subtitle file.</div>
       <div class="subtitle-row">
         <input id="subtitleSearch" type="search" placeholder="Search subtitles…" aria-label="Search subtitles" disabled>
       </div>
@@ -335,7 +335,7 @@
   var qualitySources = [], activeQuality = 'original', pendingSeek = null, resumeAfterSwitch = false;
   var subtitleFile = $('subtitleFile'), subtitleSearch = $('subtitleSearch');
   var subtitleStatus = $('subtitleStatus'), subtitleResults = $('subtitleResults');
-  var subtitleEngine = null, subtitleText = '', activeTrack = null;
+  var subtitleText = '', subtitleCues = [], activeTrack = null;
 
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
@@ -404,17 +404,33 @@
     subtitleStatus.textContent = message;
   }
 
-  async function loadSubtitleEngine() {
-    try {
-      var module = await import('./tools/dexplayer-wasm/pkg/dexplayer_wasm.js');
-      await module.default();
-      subtitleEngine = module;
-      subtitleSearch.disabled = !subtitleText;
-      setSubtitleStatus('Rust/WebAssembly subtitle engine ready. Load a .vtt file to begin.');
-    } catch (error) {
-      setSubtitleStatus('Subtitle tools could not start. Check your connection and reload DexPlayer.');
-      console.error('DexPlayer WebAssembly could not be loaded:', error);
+  // Native JavaScript WebVTT parser and search; no external runtime required.
+  function parseWebVTT(input) {
+    var normalized = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var blocks = normalized.split(/\n\s*\n/);
+    var cues = [];
+    function toSeconds(value) {
+      var parts = value.trim().replace(',', '.').split(':');
+      if (parts.length < 2 || parts.length > 3) return NaN;
+      var seconds = parseFloat(parts.pop());
+      var minutes = parseInt(parts.pop(), 10);
+      var hours = parts.length ? parseInt(parts.pop(), 10) : 0;
+      if (![seconds, minutes, hours].every(Number.isFinite)) return NaN;
+      return hours * 3600 + minutes * 60 + seconds;
     }
+    blocks.forEach(function (block) {
+      var lines = block.split('\n');
+      var timingIndex = lines.findIndex(function (line) { return line.indexOf('-->') !== -1; });
+      if (timingIndex < 0) return;
+      var timing = lines[timingIndex].split('-->');
+      if (timing.length !== 2) return;
+      var start = toSeconds(timing[0].trim().split(/\s+/)[0]);
+      var end = toSeconds(timing[1].trim().split(/\s+/)[0]);
+      if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+      var text = lines.slice(timingIndex + 1).join('\n').trim();
+      if (text) cues.push({ start: start, end: end, text: text });
+    });
+    return cues;
   }
 
   function renderSubtitleResults(items) {
@@ -471,11 +487,8 @@
     }
     try {
       subtitleText = await file.text();
-      if (!subtitleEngine) {
-        setSubtitleStatus('The Rust subtitle engine is still loading. Please try again in a moment.');
-        return;
-      }
-      var cues = JSON.parse(subtitleEngine.parse_vtt(subtitleText));
+      var cues = parseWebVTT(subtitleText);
+      if (!cues.length) throw new Error('No valid WebVTT subtitle cues were found.');
       if (activeTrack) {
         while (activeTrack.cues && activeTrack.cues.length) activeTrack.removeCue(activeTrack.cues[0]);
       } else {
@@ -486,6 +499,7 @@
         var CueType = window.VTTCue || window.TextTrackCue;
         if (CueType) activeTrack.addCue(new CueType(cue.start, cue.end, cue.text));
       });
+      subtitleCues = cues;
       subtitleSearch.disabled = false;
       subtitleSearch.value = '';
       renderSubtitleResults([]);
@@ -498,21 +512,18 @@
   });
 
   subtitleSearch.addEventListener('input', function () {
-    if (!subtitleEngine || !subtitleText) return;
-    try {
-      var matches = JSON.parse(subtitleEngine.search_vtt(subtitleText, subtitleSearch.value));
-      renderSubtitleResults(matches);
-      if (subtitleSearch.value.trim()) {
-        setSubtitleStatus(matches.length + ' matching subtitle cue(s). Select a result to jump to that point.');
-      } else {
-        setSubtitleStatus('Search subtitles or select a caption result to jump to it.');
-      }
-    } catch (error) {
-      setSubtitleStatus('Subtitle search could not be completed.');
+    if (!subtitleText) return;
+    var query = subtitleSearch.value.trim().toLocaleLowerCase();
+    var matches = query ? subtitleCues.filter(function (cue) {
+      return cue.text.toLocaleLowerCase().includes(query);
+    }) : [];
+    renderSubtitleResults(matches);
+    if (query) {
+      setSubtitleStatus(matches.length + ' matching subtitle cue(s). Select a result to jump to that point.');
+    } else {
+      setSubtitleStatus('Search subtitles or select a caption result to jump to it.');
     }
   });
-
-  loadSubtitleEngine();
 
   var playbackRates = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
   function renderSpeedOptions() {

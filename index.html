@@ -35,7 +35,7 @@
   .name { font-size:20px; font-weight:500; }
   .small { font-size:16px; line-height:1.6; color:var(--muted); max-width:44ch; }
   .love-title { text-align: center; }
-  .heart { display: inline-block; width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin: 0 0.12em; overflow: visible; }
+  .heart { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin: 0 0.12em; }
   .embed { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 16px 40px -16px rgba(20,20,19,.35); }
   .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
   .btn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 22px; border:1px solid var(--fg); color:var(--fg); text-decoration:none; font-weight:500; border-radius:4px; }
@@ -73,7 +73,7 @@
   </section>
 
   <section id="love" class="section pad">
-    <h2 class="love-title">We <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><defs><linearGradient id="glowHeart" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset="0.55" stop-color="#ff3d7f"/><stop offset="1" stop-color="#d1124e"/></linearGradient><filter id="glowFx" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glowFx)"><path fill="url(#glowHeart)" d="M12 20.3S3.6 15.3 3.6 9.3C3.6 6.4 5.8 4.3 8.5 4.3c1.6 0 2.9.8 3.5 2 .6-1.2 1.9-2 3.5-2 2.7 0 4.9 2.1 4.9 5 0 6-8.4 11-8.4 11z"/><ellipse cx="7.4" cy="8.2" rx="1.9" ry="1.1" fill="#ffffff" opacity="0.55" transform="rotate(-32 7.4 8.2)"/></g><path fill="#ffffff" d="M19.6 1.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/><path fill="#ffffff" opacity="0.8" d="M3.2 2.2l.45 1.1 1.1.45-1.1.45-.45 1.1-.45-1.1-1.1-.45 1.1-.45z"/></svg> everyone from here</h2>
+    <h2 class="love-title">We <img class="heart" src="assets/sparkling-heart.png" width="256" height="256" alt="love"> everyone from here</h2>
     <div class="embed">
       <iframe src="dexplayer/dexplayer.html?embed=1" title="Dexplayer" loading="lazy" allowfullscreen></iframe>
     </div>

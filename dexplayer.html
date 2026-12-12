@@ -518,7 +518,7 @@
       var name = document.createElement('span');
       name.textContent = source.label;
       var detail = document.createElement('small');
-      detail.textContent = source.id === 'original' ? 'Source' : 'Reduced';
+      detail.textContent = source.id === 'original' ? 'Original' : 'Lower resolution';
       option.append(name, detail);
       if (source.id === activeQuality) {
         var check = document.createElement('span');

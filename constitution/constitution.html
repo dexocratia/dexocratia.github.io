@@ -54,7 +54,11 @@
   .layout { max-width: 880px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: 1fr; padding-bottom: 60px; }
   @media (min-width: 900px) {
     .layout { grid-template-columns: 260px 1fr; }
-    aside.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; }
+    aside.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; }
+    .toc-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px); mask-image: linear-gradient(to bottom, transparent 0, #000 14px); }
+    .toc-scroll::-webkit-scrollbar { width: 8px; }
+    .toc-scroll::-webkit-scrollbar-track { background: transparent; }
+    .toc-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: radial-gradient(circle, var(--muted) 1.3px, transparent 1.8px) 0 0 / 4px 8px; }
   }
   aside.toc, article.doc { min-width: 0; }
 
@@ -108,7 +112,9 @@
 <main class="layout">
   <aside class="toc" aria-label="Constitution contents">
     <input id="search" class="search" type="search" placeholder="Search articles" aria-label="Search articles">
-    <ol class="toc-list" id="toc"></ol>
+    <div class="toc-scroll">
+      <ol class="toc-list" id="toc"></ol>
+    </div>
   </aside>
 
   <article class="doc" id="doc" aria-live="polite">

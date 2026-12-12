@@ -170,12 +170,13 @@
   .embed-only .player { max-width: none; border-radius: 0; box-shadow: none; }
 
   /* Fullscreen: fill the screen and center the video in both directions. */
-  .player:fullscreen, .player:-webkit-full-screen {
-    max-width: none; width: 100%; height: 100%; border-radius: 0; box-shadow: none;
+  .player:fullscreen, .player:-webkit-full-screen, .player:-moz-full-screen {
+    position: fixed; inset: 0; z-index: 2147483647;
+    max-width: none; width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none;
     display: flex; align-items: center; justify-content: center; background: #000;
   }
-  .player:fullscreen .screen, .player:-webkit-full-screen .screen {
-    width: 100%; height: 100%; aspect-ratio: auto;
+  .player:fullscreen .screen, .player:-webkit-full-screen .screen, .player:-moz-full-screen .screen {
+    width: 100%; height: 100%; max-height: 100%; aspect-ratio: auto;
   }
 
 

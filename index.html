@@ -34,6 +34,10 @@
   .avatar { width:240px; max-width:100%; height:auto; display:block; }
   .name { font-size:20px; font-weight:500; }
   .small { font-size:16px; line-height:1.6; color:var(--muted); max-width:44ch; }
+  .love-title { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.3em; text-align: center; }
+  .heart { width: 0.9em; height: 0.9em; fill: #ff0033; flex-shrink: 0; }
+  .embed { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 16px 40px -16px rgba(20,20,19,.35); }
+  .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
   .btn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 22px; border:1px solid var(--fg); color:var(--fg); text-decoration:none; font-weight:500; border-radius:4px; }
   .btn:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
   .btn-row { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
@@ -66,6 +70,13 @@
     <img class="avatar" src="premier.png" width="829" height="925" alt="Official avatar of Dex, Premier of the Dexocratic Union">
     <p class="name">Dex</p>
     <p class="small">Premier of the Dexocratic Union. Elected by the people, and serving until impeached.</p>
+  </section>
+
+  <section id="love" class="section pad">
+    <h2 class="love-title">We <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.6 1.2 4.4 2.6C11.8 6.2 13.4 5 15.4 5 19 5 21.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg> everyone from here</h2>
+    <div class="embed">
+      <iframe src="dexplayer/dexplayer.html" title="Dexplayer" loading="lazy" allowfullscreen></iframe>
+    </div>
   </section>
 
   <section id="constitution" class="section panel pad">

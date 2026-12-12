@@ -34,8 +34,8 @@
   .avatar { width:240px; max-width:100%; height:auto; display:block; }
   .name { font-size:20px; font-weight:500; }
   .small { font-size:16px; line-height:1.6; color:var(--muted); max-width:44ch; }
-  .love-title { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.3em; text-align: center; }
-  .heart { width: 0.9em; height: 0.9em; fill: #ff0033; flex-shrink: 0; }
+  .love-title { text-align: center; }
+  .heart { display: inline-block; width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin: 0 0.12em; overflow: visible; }
   .embed { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 16px 40px -16px rgba(20,20,19,.35); }
   .embed iframe { width: 100%; height: 100%; border: 0; display: block; }
   .btn { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:10px 22px; border:1px solid var(--fg); color:var(--fg); text-decoration:none; font-weight:500; border-radius:4px; }
@@ -73,7 +73,7 @@
   </section>
 
   <section id="love" class="section pad">
-    <h2 class="love-title">We <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2 0 3.6 1.2 4.4 2.6C11.8 6.2 13.4 5 15.4 5 19 5 21.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg> everyone from here</h2>
+    <h2 class="love-title">We <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><defs><linearGradient id="heartGrad" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#ff6b7d"/><stop offset="1" stop-color="#d4001e"/></linearGradient></defs><path fill="url(#heartGrad)" d="M12 20.5S3.5 15.4 3.5 9.2C3.5 6.2 5.8 4 8.6 4c1.6 0 2.9.8 3.4 2 .5-1.2 1.8-2 3.4-2 2.8 0 5.1 2.2 5.1 5.2C20.5 15.4 12 20.5 12 20.5z"/><ellipse cx="7.6" cy="8" rx="2" ry="1.2" fill="#ffffff" opacity="0.5" transform="rotate(-30 7.6 8)"/></svg> everyone from here</h2>
     <div class="embed">
       <iframe src="dexplayer/dexplayer.html?embed=1" title="Dexplayer" loading="lazy" allowfullscreen></iframe>
     </div>

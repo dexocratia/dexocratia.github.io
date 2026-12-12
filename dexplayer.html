@@ -265,15 +265,8 @@
           <button class="btn" id="mute" type="button" aria-label="Mute"></button>
           <input id="vol" type="range" min="0" max="100" value="100" step="1" aria-label="Volume">
         </div>
-        <button class="btn" id="captions" type="button" aria-label="Subtitles" aria-expanded="false" title="Subtitles"></button>
-        <button class="btn" id="quality" type="button" aria-label="Video quality" aria-expanded="false" title="Quality"></button>
         <button class="btn" id="speed" type="button" aria-label="Playback speed" aria-expanded="false" title="Playback speed"></button>
         <button class="btn" id="fs" type="button" aria-label="Fullscreen"></button>
-      </div>
-      <div class="quality-menu" id="qualityMenu" role="radiogroup" aria-label="Video quality">
-        <div class="quality-menu-title">Video quality</div>
-        <div id="qualityOptions"></div>
-        <div class="quality-menu-status" id="qualityStatus">Detecting video quality…</div>
       </div>
       <div class="speed-menu" id="speedMenu" role="radiogroup" aria-label="Playback speed">
         <div class="speed-menu-title">Playback speed</div>
@@ -281,23 +274,6 @@
       </div>
     </div>
 
-    <section class="subtitle-panel" id="subtitlePanel" aria-label="Subtitle tools">
-      <div class="subtitle-panel-header">
-        <div class="subtitle-heading">Subtitles</div>
-        <button class="subtitle-icon-btn" id="closeSubtitles" type="button" aria-label="Close subtitles panel" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <div class="subtitle-row">
-        <label for="subtitleFile">Load a WebVTT file (.vtt)</label>
-        <input id="subtitleFile" type="file" accept=".vtt,text/vtt">
-      </div>
-      <div class="subtitle-status" id="subtitleStatus" role="status" aria-live="polite">Ready to load a WebVTT subtitle file.</div>
-      <div class="subtitle-row">
-        <input id="subtitleSearch" type="search" placeholder="Search subtitles…" aria-label="Search subtitles" disabled>
-      </div>
-      <div class="subtitle-results" id="subtitleResults" aria-live="polite"></div>
-    </section>
   </div>
 
   <p class="caption">Hosted on the Dexocratia website.</p>
@@ -326,16 +302,8 @@
   var hit = $('hit'), big = $('big'), playBtn = $('play'), muteBtn = $('mute'), fsBtn = $('fs');
   var seek = $('seek'), vol = $('vol'), fill = $('fill'), loaded = $('loaded'), timeEl = $('time');
   var dragging = false;
-  var captionsBtn = $('captions'), subtitlePanel = $('subtitlePanel'), closeSubtitlesBtn = $('closeSubtitles');
-  captionsBtn.innerHTML = ICON.captions;
-  var qualityBtn = $('quality'), qualityMenu = $('qualityMenu'), qualityOptions = $('qualityOptions'), qualityStatus = $('qualityStatus');
-  qualityBtn.innerHTML = ICON.quality;
   var speedBtn = $('speed'), speedMenu = $('speedMenu'), speedOptions = $('speedOptions');
   speedBtn.innerHTML = ICON.speed;
-  var qualitySources = [], activeQuality = 'original', pendingSeek = null, resumeAfterSwitch = false;
-  var subtitleFile = $('subtitleFile'), subtitleSearch = $('subtitleSearch');
-  var subtitleStatus = $('subtitleStatus'), subtitleResults = $('subtitleResults');
-  var subtitleText = '', subtitleCues = [], activeTrack = null;
 
   function fmt(s) {
     s = Math.max(0, Math.floor(s || 0));
@@ -394,137 +362,6 @@
   }
 
 
-  function subtitleTime(seconds) {
-    var whole = Math.max(0, Math.floor(seconds || 0));
-    var hours = Math.floor(whole / 3600), minutes = Math.floor((whole % 3600) / 60), secs = whole % 60;
-    return (hours ? hours + ':' + String(minutes).padStart(2, '0') : minutes) + ':' + String(secs).padStart(2, '0');
-  }
-
-  function setSubtitleStatus(message) {
-    subtitleStatus.textContent = message;
-  }
-
-  // Native JavaScript WebVTT parser and search; no external runtime required.
-  function parseWebVTT(input) {
-    var normalized = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    var blocks = normalized.split(/\n\s*\n/);
-    var cues = [];
-    function toSeconds(value) {
-      var parts = value.trim().replace(',', '.').split(':');
-      if (parts.length < 2 || parts.length > 3) return NaN;
-      var seconds = parseFloat(parts.pop());
-      var minutes = parseInt(parts.pop(), 10);
-      var hours = parts.length ? parseInt(parts.pop(), 10) : 0;
-      if (![seconds, minutes, hours].every(Number.isFinite)) return NaN;
-      return hours * 3600 + minutes * 60 + seconds;
-    }
-    blocks.forEach(function (block) {
-      var lines = block.split('\n');
-      var timingIndex = lines.findIndex(function (line) { return line.indexOf('-->') !== -1; });
-      if (timingIndex < 0) return;
-      var timing = lines[timingIndex].split('-->');
-      if (timing.length !== 2) return;
-      var start = toSeconds(timing[0].trim().split(/\s+/)[0]);
-      var end = toSeconds(timing[1].trim().split(/\s+/)[0]);
-      if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
-      var text = lines.slice(timingIndex + 1).join('\n').trim();
-      if (text) cues.push({ start: start, end: end, text: text });
-    });
-    return cues;
-  }
-
-  function renderSubtitleResults(items) {
-    subtitleResults.replaceChildren();
-    if (!items.length) {
-      if (subtitleSearch.value.trim()) {
-        var empty = document.createElement('div');
-        empty.className = 'subtitle-status';
-        empty.textContent = 'No matching subtitles found.';
-        subtitleResults.appendChild(empty);
-      }
-      return;
-    }
-    items.slice(0, 100).forEach(function (cue) {
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'subtitle-result';
-      var time = document.createElement('time');
-      time.textContent = subtitleTime(cue.start);
-      var text = document.createElement('span');
-      text.textContent = cue.text;
-      button.append(time, text);
-      button.addEventListener('click', function () {
-        v.currentTime = cue.start;
-        if (v.paused) {
-          var result = v.play();
-          if (result && result.catch) result.catch(function () {});
-        }
-      });
-      subtitleResults.appendChild(button);
-    });
-  }
-
-  function setSubtitlePanel(open) {
-    subtitlePanel.classList.toggle('open', open);
-    captionsBtn.setAttribute('aria-expanded', String(open));
-    if (open) subtitleFile.focus();
-    else captionsBtn.focus();
-  }
-  captionsBtn.addEventListener('click', function () {
-    setSubtitlePanel(!subtitlePanel.classList.contains('open'));
-  });
-  closeSubtitlesBtn.addEventListener('click', function () {
-    setSubtitlePanel(false);
-  });
-
-  subtitleFile.addEventListener('change', async function () {
-    var file = subtitleFile.files && subtitleFile.files[0];
-    if (!file) return;
-    if (!file.name.toLowerCase().endsWith('.vtt')) {
-      setSubtitleStatus('Please choose a WebVTT (.vtt) subtitle file.');
-      subtitleFile.value = '';
-      return;
-    }
-    try {
-      subtitleText = await file.text();
-      var cues = parseWebVTT(subtitleText);
-      if (!cues.length) throw new Error('No valid WebVTT subtitle cues were found.');
-      if (activeTrack) {
-        while (activeTrack.cues && activeTrack.cues.length) activeTrack.removeCue(activeTrack.cues[0]);
-      } else {
-        activeTrack = v.addTextTrack('subtitles', 'Uploaded subtitles', 'en');
-      }
-      activeTrack.mode = 'showing';
-      cues.forEach(function (cue) {
-        var CueType = window.VTTCue || window.TextTrackCue;
-        if (CueType) activeTrack.addCue(new CueType(cue.start, cue.end, cue.text));
-      });
-      subtitleCues = cues;
-      subtitleSearch.disabled = false;
-      subtitleSearch.value = '';
-      renderSubtitleResults([]);
-      setSubtitleStatus('Loaded ' + cues.length + ' subtitle cues from ' + file.name + '. Captions are enabled.');
-    } catch (error) {
-      subtitleText = '';
-      subtitleSearch.disabled = true;
-      setSubtitleStatus(error.message || 'Could not read this subtitle file.');
-    }
-  });
-
-  subtitleSearch.addEventListener('input', function () {
-    if (!subtitleText) return;
-    var query = subtitleSearch.value.trim().toLocaleLowerCase();
-    var matches = query ? subtitleCues.filter(function (cue) {
-      return cue.text.toLocaleLowerCase().includes(query);
-    }) : [];
-    renderSubtitleResults(matches);
-    if (query) {
-      setSubtitleStatus(matches.length + ' matching subtitle cue(s). Select a result to jump to that point.');
-    } else {
-      setSubtitleStatus('Search subtitles or select a caption result to jump to it.');
-    }
-  });
-
   var playbackRates = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
   function renderSpeedOptions() {
     speedOptions.replaceChildren();
@@ -556,103 +393,7 @@
   speedBtn.addEventListener('click', function () {
     var open = speedMenu.classList.toggle('open');
     speedBtn.setAttribute('aria-expanded', String(open));
-    qualityMenu.classList.remove('open');
-    qualityBtn.setAttribute('aria-expanded', 'false');
-    subtitlePanel.classList.remove('open');
-    captionsBtn.setAttribute('aria-expanded', 'false');
     if (open) renderSpeedOptions();
-  });
-
-  function qualityLabel(height) { return height ? height + 'p' : 'Original'; }
-  function renderQualityOptions() {
-    qualityOptions.replaceChildren();
-    qualitySources.forEach(function (source) {
-      var option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'quality-option';
-      option.setAttribute('role', 'radio');
-      option.setAttribute('aria-checked', String(source.id === activeQuality));
-      var name = document.createElement('span');
-      name.textContent = source.label;
-      var detail = document.createElement('small');
-      detail.textContent = source.id === 'original' ? 'Original' : 'Lower resolution';
-      option.append(name, detail);
-      if (source.id === activeQuality) {
-        var check = document.createElement('span');
-        check.innerHTML = ICON.check;
-        option.appendChild(check);
-      }
-      option.addEventListener('click', function () { selectQuality(source); });
-      qualityOptions.appendChild(option);
-    });
-  }
-  async function loadQualitySources() {
-    var detected = function () {
-      var h = v.videoHeight || 0;
-      return h ? [{ id: 'original', label: qualityLabel(h), src: 'video.mp4', height: h }] : [];
-    };
-    try {
-      var response = await fetch('./qualities.json', { cache: 'no-store' });
-      if (!response.ok) throw new Error('Quality manifest unavailable');
-      var manifest = await response.json();
-      qualitySources = Array.isArray(manifest.qualities) ? manifest.qualities : [];
-      if (!qualitySources.some(function (q) { return q.id === 'original'; })) throw new Error('Invalid quality manifest');
-      qualitySources.sort(function (a, b) { return b.height - a.height; });
-      qualityStatus.textContent = 'Choose an available resolution.';
-    } catch (error) {
-      qualitySources = detected();
-      qualityStatus.textContent = 'Only the original source is currently available.';
-    }
-    if (qualitySources.length) {
-      activeQuality = qualitySources[0].id;
-      renderQualityOptions();
-    }
-  }
-  function selectQuality(source) {
-    qualityMenu.classList.remove('open');
-    qualityBtn.setAttribute('aria-expanded', 'false');
-    if (source.id === activeQuality) return;
-    resumeAfterSwitch = !v.paused;
-    pendingSeek = v.currentTime || 0;
-    activeQuality = source.id;
-    renderQualityOptions();
-    v.src = source.src;
-    v.load();
-    v.addEventListener('loadedmetadata', function restorePosition() {
-      v.removeEventListener('loadedmetadata', restorePosition);
-      if (pendingSeek !== null) {
-        v.currentTime = Math.min(pendingSeek, isFinite(v.duration) ? v.duration : pendingSeek);
-        pendingSeek = null;
-      }
-      if (resumeAfterSwitch) {
-        var playPromise = v.play();
-        if (playPromise && playPromise.catch) playPromise.catch(function () {});
-      }
-      resumeAfterSwitch = false;
-    });
-  }
-  qualityBtn.addEventListener('click', function () {
-    var open = qualityMenu.classList.toggle('open');
-    qualityBtn.setAttribute('aria-expanded', String(open));
-    speedMenu.classList.remove('open');
-    speedBtn.setAttribute('aria-expanded', 'false');
-    if (open) {
-      subtitlePanel.classList.remove('open');
-      captionsBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('click', function (event) {
-    if (!qualityMenu.contains(event.target) && event.target !== qualityBtn) {
-      qualityMenu.classList.remove('open');
-      qualityBtn.setAttribute('aria-expanded', 'false');
-    }
-    if (!speedMenu.contains(event.target) && event.target !== speedBtn) {
-      speedMenu.classList.remove('open');
-      speedBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-  v.addEventListener('loadedmetadata', function () {
-    if (!qualitySources.length) loadQualitySources();
   });
 
   hit.addEventListener('click', toggle);

@@ -18,7 +18,7 @@ Our ideology is **Dexocracy** 🌍: a democracy that is free 🕊️, direct �
 
 ## 👑 Government
 
-The official ruler is the **Premier** 🎖️. The Premier is elected 🗳️, and serves until impeached 🔨.
+The official ruler is the **Premier** 👑. The Premier is elected 🗳️, and serves until impeached 🔨.
 
 ## 🌐 Website
 
@@ -44,6 +44,10 @@ This repository holds the website's source files 📂 Changes to the live site a
 
 The Dexocratic Union acknowledges the people and tools that help develop and maintain its official website 🌐
 
+### 👑 The Premier
+
+The Premier serves as the overall coordinator and overseer of the website project and its IT Department. The Premier sets the project's direction, coordinates the work of the IT Minister and Assistant IT Minister, oversees progress, and retains final authority over decisions and approvals.
+
 ### 🏛️ IT Department
 
 The website's AI-assisted IT administration is organised as follows:
@@ -53,7 +57,7 @@ The website's AI-assisted IT administration is organised as follows:
 
 ### 🛠️ Project Governance
 
-Development decisions, repository changes, and final approvals remain under the direction of the Premier and the project's human maintainer. The IT Minister and Assistant IT Minister provide technical assistance; their work is subject to review and approval.
+Development decisions, repository changes, and final approvals remain under the direction of the Premier. The IT Minister and Assistant IT Minister provide technical assistance; their work is subject to the Premier's oversight and approval.
 
 ---
 

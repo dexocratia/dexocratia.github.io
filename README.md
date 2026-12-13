@@ -29,7 +29,7 @@ The website includes:
 - 📬 A **Contact** section with an email address and a Discord invite
 - ©️ A footer with the official copyright line
 
-The original PDF constitution draft is retained as an archival Easter egg at `/assets/constitution.pdf`. It is not linked or displayed on the website; visitors would need to enter its path manually.
+The original constitution, the first draft, is on the website, but we won't disclose where.
 
 ## 🛠️ Repository
 

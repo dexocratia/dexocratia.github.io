@@ -25,7 +25,7 @@ The official ruler is the **Premier** 🎖️. The Premier is elected 🗳️, a
 The website includes:
 
 - 📖 An introduction to the Dexocratic Union, Feasanta and Phexantas, and Dexocracy
-- 📜 Two **e-Constitution** buttons: **[Native]** opens the constitution on the site, and **[PDF]** opens the PDF
+- 📜 An **e-Constitution** button that opens the constitution on the site
 - 📬 A **Contact** section with an email address and a Discord invite
 - ©️ A footer with the official copyright line
 

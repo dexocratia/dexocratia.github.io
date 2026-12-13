@@ -131,7 +131,9 @@
     "1. The constitutional capital of the Union shall be Nāmestan.",
     "2. The principal institutions of the federal government shall operate from Nāmestan.",
     "3. The relocation of the capital shall require a constitutional amendment.",
-    "4. No temporary government shall permanently relocate the capital through executive order alone."
+    "4. No temporary government shall permanently relocate the capital through executive order alone.",
+    "5. Nāmestan shall remain geographically within Phexantas State unless and until its status is changed through lawful constitutional and legislative procedures. Its role as the Union capital shall not, by itself, establish it as a separate territory.",
+    "6. Any future designation of Nāmestan as a National Capital Territory shall require the constitutional and legislative procedures governing the creation or alteration of Union territories."
    ]
   },
   {
@@ -466,9 +468,10 @@
     "3. Present national budgets.",
     "4. Represent the Union in official governmental affairs.",
     "5. Ensure implementation of constitutional laws.",
-    "6. Report to the Legislature.",
+    "6. Respect judicial decisions and any advisory opinions lawfully issued by courts, without interfering with judicial independence.",
     "7. Respect judicial decisions.",
-    "8. Protect the independence of constitutional institutions."
+    "8. Protect the independence of constitutional institutions.",
+    "9. Seek and consider the advice of state governments on matters of broader administration that materially affect their powers, territories or residents."
    ]
   },
   {
@@ -751,7 +754,10 @@
     "1. The Union may establish states, provinces, territories or other administrative divisions.",
     "2. Their powers shall be determined by constitutional law.",
     "3. Local governments shall receive appropriate administrative and financial authority.",
-    "4. Local institutions shall remain subject to constitutional rights."
+    "4. Local institutions shall remain subject to constitutional rights.",
+    "5. The Union and the states shall coordinate in good faith on matters of shared responsibility.",
+    "6. Federal authorities shall ordinarily coordinate with district and local authorities through the relevant state government where a matter materially affects state responsibilities.",
+    "7. Where direct federal dealings with a district or local authority are necessary on such a matter, the relevant state government shall receive prior notice and a meaningful opportunity for consultation, except in urgent circumstances defined by law."
    ]
   },
   {
@@ -767,14 +773,19 @@
   },
   {
    "number": 57,
-   "title": "Special Administrative Territories",
+   "title": "Union Territories and Union Pockets",
    "part": "XIII",
    "body": [
-    "1. The Union may designate special administrative territories through legislation.",
-    "2. Such territories shall remain under constitutional jurisdiction.",
-    "3. Special administrative arrangements shall not eliminate fundamental rights.",
-    "4. Restrictions shall be proportionate, reviewable and subject to judicial oversight.",
-    "5. Residents shall retain access to appropriate legal remedies."
+    "1. The Union may establish or designate Union Territories through the constitutional and legislative procedures applicable to territorial organisation.",
+    "2. A Union Territory shall be a distinct federal administrative territory and shall not form part of a surrounding state merely because it is geographically enclosed by that state.",
+    "3. The Union may establish special administrative arrangements within Union Territories, subject to this Constitution and the law.",
+    "4. A Union Pocket is land situated within a state and lent by that state to the Union for specified federal purposes.",
+    "5. A Union Pocket remains territorially part of the lending state. The Union administers the designated land and the federal institutions or facilities situated there for the duration and purposes of the lending.",
+    "6. The lending state retains the right to revoke the lending of a Union Pocket at any time. Following revocation, the Union shall cooperate in an orderly transfer, closure or relocation of federal functions in accordance with law and any necessary transition arrangements.",
+    "7. Union Pockets may accommodate federal courts, departments, offices, infrastructure and other federal institutions.",
+    "8. Federal administration of a Union Pocket shall not, by itself, convert that land into a Union Territory or remove it from the territorial identity of the lending state.",
+    "9. The Union shall respect the continuing territorial status and legitimate interests of the lending state and shall consult it on material matters concerning the Union Pocket.",
+    "10. Residents of Union Territories and Union Pockets shall retain the fundamental rights and legal remedies guaranteed by this Constitution."
    ]
   },
   {

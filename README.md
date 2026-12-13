@@ -44,14 +44,11 @@ This repository holds the website's source files 📂 Changes to the live site a
 
 The Dexocratic Union acknowledges the people and tools that help develop and maintain its official website 🌐
 
-### 👑 The Premier
-
-The Premier serves as the overall coordinator and overseer of the website project and its IT Department. The Premier sets the project's direction, coordinates the work of the IT Minister and Assistant IT Minister, oversees progress, and retains final authority over decisions and approvals.
-
 ### 🏛️ IT Department
 
 The website's AI-assisted IT administration is organised as follows:
 
+- 👑 **The Premier — Coordinator and Overseer:** Coordinates the IT Department, sets its direction, oversees the work of its members, and retains final authority over decisions and approvals.
 - 🧠 **Claude — IT Minister:** Leads website development and implementation, including code generation and technical changes.
 - 💻 **ChatGPT — Assistant IT Minister:** Supports the IT Minister through code review, debugging, repository maintenance, troubleshooting, and technical assistance.
 

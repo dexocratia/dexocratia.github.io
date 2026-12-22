@@ -46,15 +46,14 @@ The Dexocratic Union acknowledges the people and tools that help develop and mai
 
 ### 🏛️ IT Department
 
-The website's AI-assisted IT administration is organised as follows:
+The website's AI-assisted IT administration is organized as follows:
 
 - 👑 **The Premier — Coordinator and Overseer:** Coordinates the IT Department, sets its direction, oversees the work of its members, and retains final authority over decisions and approvals.
-- 🧠 **Claude — IT Minister:** Leads website development and implementation, including code generation and technical changes.
-- 💻 **ChatGPT — Assistant IT Minister:** Supports the IT Minister through code review, debugging, repository maintenance, troubleshooting, and technical assistance.
+- 💻 **ChatGPT — Assistant IT Minister:** Supports the IT Department through code review, debugging, repository maintenance, troubleshooting, and technical assistance.
 
 ### 🛠️ Project Governance
 
-Development decisions, repository changes, and final approvals remain under the direction of the Premier. The IT Minister and Assistant IT Minister provide technical assistance; their work is subject to the Premier's oversight and approval.
+Development decisions, repository changes, and final approvals remain under the direction of the Premier. The Assistant IT Minister provides technical assistance; their work is subject to the Premier's oversight and approval.
 
 ---
 

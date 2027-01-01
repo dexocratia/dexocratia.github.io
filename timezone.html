@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<title>DXST — Dexocratic Standard Time</title>
+<style>
+:root{--bg:#090a0d;--red:#ff003b;--blue:#0879f9;--gold:#ffca70;--white:#fff;--ink:#171717}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:24px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:linear-gradient(90deg,#fff 1px,transparent 1px),linear-gradient(#fff 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+main{width:min(960px,100%);position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:54px;height:54px;object-fit:contain}
+.brand-name{font-size:.82rem;font-weight:850;letter-spacing:.17em}
+.brand-sub{font-size:.66rem;color:#9699a1;letter-spacing:.13em;margin-top:5px}
+.live{border:1px solid #303239;border-radius:99px;padding:9px 13px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#d3d4d8;display:flex;align-items:center;gap:8px}
+.live i{width:7px;height:7px;background:#55d88a;border-radius:50%;box-shadow:0 0 10px #55d88a}
+.panel{background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 24px 90px #0008}
+.accent{height:10px;background:linear-gradient(90deg,var(--red) 0 33.33%,#fff 33.33% 66.66%,var(--blue) 66.66% 100%)}
+.main{padding:clamp(32px,7vw,76px) 24px 54px;text-align:center}
+.eyebrow{font-size:.7rem;letter-spacing:.22em;font-weight:850;text-transform:uppercase;color:#686868}
+.clock{font-size:clamp(3.4rem,11vw,7.8rem);line-height:1;font-weight:780;letter-spacing:-.085em;font-variant-numeric:tabular-nums;margin:30px 0 18px;white-space:nowrap}
+.zone{font-size:1.1rem;font-weight:750;letter-spacing:.04em}
+.zone strong{color:var(--red)}
+.date{margin-top:13px;color:#777;font-size:.92rem}
+.pill{display:inline-flex;margin-top:32px;padding:10px 15px;border:1px solid #e5e5e5;border-radius:99px;font-size:.72rem;color:#555;gap:8px;align-items:center}
+.pill b{color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e8e8e8;background:#e8e8e8;gap:1px}
+.fact{background:#fff;padding:21px 12px;text-align:center}
+.label{font-size:.62rem;color:#858585;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.value{font-size:1.02rem;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+footer{display:flex;justify-content:space-between;gap:16px;margin:22px 4px 0;color:#92949a;font-size:.66rem;letter-spacing:.11em;text-transform:uppercase}
+footer strong{color:var(--gold);letter-spacing:.15em}
+@media(max-width:600px){body{padding:16px}.brand img{width:44px;height:44px}.brand-name{font-size:.68rem}.brand-sub{font-size:.56rem}.live{font-size:.55rem;padding:8px}.facts{grid-template-columns:1fr}.fact{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;text-align:left}.value{margin:0}footer{justify-content:center;flex-wrap:wrap;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <img src="assets/emblem.png" alt="Dexocratia emblem">
+  <div><div class="brand-name">THE DEXOCRATIC UNION</div><div class="brand-sub">OFFICIAL TIME SERVICE · .DX</div></div>
+ </div>
+ <div class="live"><i></i> Live standard time</div>
+</header>
+<section class="panel" aria-label="Dexocratic Standard Time">
+ <div class="accent"></div>
+ <div class="main">
+  <div class="eyebrow">Dexocratic Standard Time</div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="zone">DXST <strong>UTC+05:15</strong></div>
+  <div class="date" id="date">Synchronising date…</div>
+  <div class="pill"><b>DXST</b> · The time of Dexocratia</div>
+ </div>
+ <div class="facts">
+  <div class="fact"><div class="label">UTC offset</div><div class="value">+05:15</div></div>
+  <div class="fact"><div class="label">Reference meridian</div><div class="value">78°45′ E</div></div>
+  <div class="fact"><div class="label">Compared with IST</div><div class="value">−15 minutes</div></div>
+ </div>
+</section>
+<footer><strong>Equality is the law.</strong><span>DXST · UTC+05:15</span></footer>
+</main>
+<script>
+(() => {
+ const offset = (5*60+15)*60*1000;
+ const clock = document.getElementById('clock'), date = document.getElementById('date');
+ const tf = new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ const df = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ function tick(){const t=new Date(Date.now()+offset);clock.textContent=tf.format(t);date.textContent=df.format(t)}
+ tick();setInterval(tick,250);
+})();
+</script>
+</body>
+</html>

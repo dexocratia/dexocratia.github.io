@@ -24,7 +24,7 @@
   .wrap { min-height:100vh; display:flex; flex-direction:column; }
   .pad { padding-left:max(24px, env(safe-area-inset-left, 0px)); padding-right:max(24px, env(safe-area-inset-right, 0px)); }
   .hero { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:28px; text-align:center; padding-top:64px; padding-bottom:0; }
-  .star { width:88px; height:88px; }
+  .star { width:88px; height:88px; border-radius:14px; object-fit:cover; }
   .title { font-size:clamp(44px,8vw,96px); font-weight:700; line-height:1.05; letter-spacing:-0.02em; text-wrap:balance; }
   .lede { font-size:clamp(18px,2.4vw,24px); line-height:1.5; color:var(--muted); max-width:36ch; }
   .body { font-size:clamp(16px,2vw,20px); line-height:1.6; color:var(--muted); max-width:40ch; }
@@ -56,7 +56,7 @@
   <div class="flag top" aria-hidden="true"></div>
 
   <main class="hero pad">
-    <img class="star" src="assets/emblem.png" width="88" height="88" alt="Dexocratia emblem">
+    <img class="star" src="assets/flag.png" width="88" height="88" alt="Flag of the Dexocratic Union">
     <h1 class="title">Dexocratia</h1>
     <p class="lede">The Dexocratic Union, a union of two states: Feasanta (red) and Phexantas (blue).</p>
     <p class="body">Our ideology is Dexocracy: a democracy that is free, direct, fair, negative secular, and pro-earth. Our Premier is elected by the people and serves until impeached.</p>
